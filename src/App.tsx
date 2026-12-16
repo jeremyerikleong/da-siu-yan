@@ -10,8 +10,25 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string>(VILLAIN_OPTIONS[0].id);
   const [selectedWeaponId, setSelectedWeaponId] = useState<WeaponType>(WEAPON_OPTIONS[0].id);
 
+
+  function handleVillainHitting() {
+    const selectedVillain = VILLAIN_OPTIONS.find((villain) => villain.id === selectedId);
+    const selectedWeapon = WEAPON_OPTIONS.find((weapon) => weapon.id === selectedWeaponId);
+    const trimmedName = villainName.trim();
+
+    const payload = {
+      villainType: selectedId,
+      villainLabel: selectedVillain?.name ?? selectedId,
+      villainName: trimmedName || '小人',
+      weaponType: selectedWeaponId,
+      weaponLabel: selectedWeapon?.name ?? selectedWeaponId,
+    };
+
+    console.log('开始打小人:', payload);
+  };
+
   return (
-    <div className="min-h-screen bg-amber-50 text-slate-900 flex flex-col items-center p-4 select-none">
+    <div className="min-h-dvh bg-amber-50 text-slate-900 flex flex-col items-center px-4 py-4 select-none">
       <header className="w-full max-w-md flex items-center justify-between border-b-4 border-slate-900 pb-3">
         <h1 className="text-2xl font-black tracking-wider flex items-center gap-2">
           鵝頸橋線上打小人
@@ -34,7 +51,7 @@ export default function App() {
             id="villain-type"
             role="radiogroup"
             aria-label="选个小人"
-            className="flex gap-3 overflow-x-auto pb-3 pt-1 px-1 snap-x snap-mandatory scroll-smooth sm:grid grid-cols-3 sm:overflow-visible sm:pb-0"
+            className="flex gap-3 overflow-x-auto pb-3 pt-1 px-1 snap-x snap-mandatory sm:grid grid-cols-3 sm:overflow-visible sm:pb-0"
           >
             {VILLAIN_OPTIONS.map((villain) => (
               <SelectCardOption
@@ -90,7 +107,7 @@ export default function App() {
             id="weapon-type"
             role="radiogroup"
             aria-label="揀件架生"
-            className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1 px-1 pb-3 sm:pb-0"
+            className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1 px-1 pb-2"
           >
             {WEAPON_OPTIONS.map((weapon) => (
               <SelectCardOption
@@ -105,6 +122,14 @@ export default function App() {
             ))}
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={handleVillainHitting}
+          className="mt-2 w-full py-3.5 px-4 rounded-xl border-2 border-slate-900 bg-red-500 hover:bg-red-600 active:translate-y-0.5 text-white font-black text-lg tracking-wider shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] transition-transform duration-100 cursor-pointer select-none"
+        >
+          开始打小人
+        </button>
       </main>
     </div>
   );
