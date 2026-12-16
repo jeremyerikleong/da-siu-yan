@@ -1,9 +1,13 @@
 import { useState } from 'react';
+
 import { VILLAIN_OPTIONS } from './data/villainOptions';
+import { WEAPON_OPTIONS } from './data/weaponOptions';
+import type { WeaponType } from './types';
 
 export default function App() {
   const [villainName, setVillainName] = useState('');
   const [selectedId, setSelectedId] = useState<string>(VILLAIN_OPTIONS[0].id);
+  const [selectedWeaponId, setSelectedWeaponId] = useState<WeaponType>(WEAPON_OPTIONS[0].id);
 
   return (
     <div className="min-h-screen bg-amber-50 text-slate-900 flex flex-col items-center p-4 select-none">
@@ -16,8 +20,8 @@ export default function App() {
       <main className="w-full max-w-md flex flex-col my-6 gap-6">
         <div>
           <div className="flex items-center justify-between">
-            <label htmlFor="villain-type" className="text-slate-700 font-bold">
-              选个小人
+            <label htmlFor="villain-type" className="input-label">
+              揀個小人
             </label>
 
             <span className="md:hidden text-xs font-medium text-slate-500">
@@ -64,11 +68,11 @@ export default function App() {
         </div>
 
         <div>
-          <label htmlFor="villain-name" className="text-slate-700 font-bold">
+          <label htmlFor="villain-name" className="input-label">
             小人名字 (可選)
           </label>
 
-          <div className="flex items-center justify-between gap-2 px-3 py-2 bg-amber-100 rounded">
+          <div className="flex items-center justify-between gap-2 px-3 py-2 bg-amber-100 rounded my-1">
             <input
               id="villain-name"
               type="text"
@@ -92,6 +96,50 @@ export default function App() {
           <span className="text-xs text-slate-400 mt-1">
             只會顯示在這网页上, 一旦烧完就沒了, 且不會儲存
           </span>
+        </div>
+
+        <div>
+          <label htmlFor="weapon-type" className="input-label">
+            揀件架生
+          </label>
+
+          <div
+            id="weapon-type"
+            role="radiogroup"
+            aria-label="揀件架生"
+            className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1 px-1 pb-3 sm:pb-0"
+          >
+            {WEAPON_OPTIONS.map((weapon) => {
+              const isSelected = selectedWeaponId === weapon.id;
+
+              return (
+                <button
+                  key={weapon.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  onClick={() => setSelectedWeaponId(weapon.id)}
+                  className={`snap-start shrink-0 w-full flex flex-col items-center p-2.5 rounded-xl border-2 border-slate-900 transition-all cursor-pointer select-none ${isSelected
+                    ? 'bg-amber-300 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] -translate-y-0.5'
+                    : 'bg-amber-50 hover:bg-amber-100 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]'
+                    }`}
+                >
+                  <div className="my-1 text-3xl">{weapon.icon}</div>
+
+                  <span className="mt-1 font-extrabold text-slate-900 text-sm tracking-wide">
+                    {weapon.name}
+                  </span>
+
+                  <span
+                    className={`mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full border border-slate-900 ${isSelected ? 'bg-red-500 text-white' : 'bg-white text-slate-700'
+                      }`}
+                  >
+                    {weapon.tag}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </main>
     </div>
