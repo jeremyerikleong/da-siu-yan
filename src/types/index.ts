@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 export type WeaponType = 'slipper' | 'heel' | 'flip-flop' | 'shoe';
 
 export interface WeaponOption {
@@ -12,4 +14,13 @@ export interface VillainOption {
     name: string;
     role: string;
     renderPaperDoll: () => React.ReactNode;
+}
+
+export interface SelectCardProps {
+    label: string;
+    badge: string;
+    selected: boolean;
+    onSelect: () => void;
+    visual: ReactNode;
+    size?: 'villain' | 'weapon';
 }

@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
-.input-label {
+@utility input-label {
     @apply text-slate-700 font-bold;
+}
+
+@utility option-card {
+    @apply snap-start shrink-0 flex flex-col items-center rounded-xl border-2 border-slate-900 transition-all cursor-pointer select-none bg-amber-50 hover:bg-amber-100 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)];
+}
+
+@utility option-card-selected {
+    @apply bg-amber-300 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] -translate-y-0.5;
+}
+
+@utility option-badge {
+    @apply mt-1 font-semibold rounded-full border border-slate-900 bg-white text-slate-700;
+}
+
+@utility option-badge-selected {
+    @apply bg-red-500 text-white;
 }

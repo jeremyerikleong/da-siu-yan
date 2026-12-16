@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { VILLAIN_OPTIONS } from './data/villainOptions';
 import { WEAPON_OPTIONS } from './data/weaponOptions';
+import { SelectCardOption } from './components/SelectCardOption';
 import type { WeaponType } from './types';
 
 export default function App() {
@@ -29,41 +30,23 @@ export default function App() {
             </span>
           </div>
 
-          <div id="villain-type"
+          <div
+            id="villain-type"
             role="radiogroup"
             aria-label="选个小人"
             className="flex gap-3 overflow-x-auto pb-3 pt-1 px-1 snap-x snap-mandatory scroll-smooth sm:grid grid-cols-3 sm:overflow-visible sm:pb-0"
           >
-            {VILLAIN_OPTIONS.map((villain) => {
-              const isSelected = selectedId === villain.id;
-
-              return (
-                <button
-                  key={villain.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={isSelected}
-                  onClick={() => setSelectedId(villain.id)}
-                  className={`snap-start shrink-0 w-28 sm:w-auto flex flex-col items-center p-3 rounded-xl border-2 border-slate-900 transition-all cursor-pointer select-none ${isSelected
-                    ? 'bg-amber-300 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] -translate-y-0.5'
-                    : 'bg-amber-50 hover:bg-amber-100 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]'
-                    }`}
-                >
-                  <div className="my-1">{villain.renderPaperDoll()}</div>
-
-                  <span className="mt-1.5 font-extrabold text-slate-900 text-sm tracking-wide">
-                    {villain.name}
-                  </span>
-
-                  <span
-                    className={`mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full border border-slate-900 ${isSelected ? 'bg-red-500 text-white' : 'bg-white text-slate-700'
-                      }`}
-                  >
-                    {villain.role}
-                  </span>
-                </button>
-              );
-            })}
+            {VILLAIN_OPTIONS.map((villain) => (
+              <SelectCardOption
+                key={villain.id}
+                label={villain.name}
+                badge={villain.role}
+                selected={selectedId === villain.id}
+                onSelect={() => setSelectedId(villain.id)}
+                visual={villain.renderPaperDoll()}
+                size="villain"
+              />
+            ))}
           </div>
         </div>
 
@@ -84,7 +67,7 @@ export default function App() {
             {villainName && (
               <button
                 type="button"
-                onClick={() => setVillainName("")}
+                onClick={() => setVillainName('')}
                 aria-label="清除輸入"
                 className="text-slate-500 hover:text-slate-700 focus:outline-none px-1 cursor-pointer"
               >
@@ -109,36 +92,17 @@ export default function App() {
             aria-label="揀件架生"
             className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1 px-1 pb-3 sm:pb-0"
           >
-            {WEAPON_OPTIONS.map((weapon) => {
-              const isSelected = selectedWeaponId === weapon.id;
-
-              return (
-                <button
-                  key={weapon.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={isSelected}
-                  onClick={() => setSelectedWeaponId(weapon.id)}
-                  className={`snap-start shrink-0 w-full flex flex-col items-center p-2.5 rounded-xl border-2 border-slate-900 transition-all cursor-pointer select-none ${isSelected
-                    ? 'bg-amber-300 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] -translate-y-0.5'
-                    : 'bg-amber-50 hover:bg-amber-100 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]'
-                    }`}
-                >
-                  <div className="my-1 text-3xl">{weapon.icon}</div>
-
-                  <span className="mt-1 font-extrabold text-slate-900 text-sm tracking-wide">
-                    {weapon.name}
-                  </span>
-
-                  <span
-                    className={`mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full border border-slate-900 ${isSelected ? 'bg-red-500 text-white' : 'bg-white text-slate-700'
-                      }`}
-                  >
-                    {weapon.tag}
-                  </span>
-                </button>
-              );
-            })}
+            {WEAPON_OPTIONS.map((weapon) => (
+              <SelectCardOption
+                key={weapon.id}
+                label={weapon.name}
+                badge={weapon.tag}
+                selected={selectedWeaponId === weapon.id}
+                onSelect={() => setSelectedWeaponId(weapon.id)}
+                visual={weapon.icon}
+                size="weapon"
+              />
+            ))}
           </div>
         </div>
       </main>
