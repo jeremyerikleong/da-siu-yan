@@ -34,3 +34,11 @@ export interface VillainHittingPayload {
     weaponType: WeaponType;
     weaponLabel: string;
 }
+
+export interface InvitingStepProps {
+    onComplete: () => void;
+}
+
+export interface SettingStepProps {
+    onSubmit: (payload: VillainHittingPayload) => void;
+}
