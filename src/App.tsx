@@ -3,10 +3,13 @@ import { useState } from 'react';
 import { InvitingStep } from './components/InvitingStep';
 import { SettingStep } from './components/SettingStep';
 import type { Step, VillainHittingPayload } from './types';
+import { STEP_DATA, TOTAL_STEPS } from './constants';
 
 export default function App() {
   const [step, setStep] = useState<Step>('inviting');
   const [hittingSession, setHittingSession] = useState<VillainHittingPayload | null>(null);
+
+  const currentStep = STEP_DATA[step];
 
   function handleStartHitting(payload: VillainHittingPayload) {
     setHittingSession(payload);
@@ -20,6 +23,15 @@ export default function App() {
           鵝頸橋線上打小人
         </h1>
       </header>
+
+      <div className="w-full max-w-md flex flex-col items-center justify-center gap-0.5 my-3 text-slate-700 relative z-20">
+        <span className="text-xs font-black">
+          第 {currentStep.number}/{TOTAL_STEPS} 步
+        </span>
+        <span className="text-4xl font-black tracking-wider text-slate-900">
+          {currentStep.label}
+        </span>
+      </div>
 
       <main className="w-full max-w-md flex flex-col my-6 gap-6">
         {step === 'inviting' && (
