@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 
 export type WeaponType = 'slipper' | 'heel' | 'flip-flop' | 'shoe';
 
+export type Step = 'setting' | 'hitting';
+
 export interface WeaponOption {
     id: WeaponType;
     name: string;
@@ -23,4 +25,12 @@ export interface SelectCardProps {
     onSelect: () => void;
     visual: ReactNode;
     size?: 'villain' | 'weapon';
+}
+
+export interface VillainHittingPayload {
+    villainType: string;
+    villainLabel: string;
+    villainName: string;
+    weaponType: WeaponType;
+    weaponLabel: string;
 }

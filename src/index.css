@@ -19,3 +19,7 @@
 @utility option-badge-selected {
     @apply bg-red-500 text-white;
 }
+
+@utility hint-label {
+    @apply text-xs text-slate-400;
+}

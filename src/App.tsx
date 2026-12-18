@@ -3,20 +3,22 @@ import { useState } from 'react';
 import { VILLAIN_OPTIONS } from './data/villainOptions';
 import { WEAPON_OPTIONS } from './data/weaponOptions';
 import { SelectCardOption } from './components/SelectCardOption';
-import type { WeaponType } from './types';
+import type { WeaponType, Step, VillainHittingPayload } from './types';
 
 export default function App() {
+  const [step, setStep] = useState<Step>('setting');
+  const [hittingSession, setHittingSession] = useState<VillainHittingPayload | null>(null);
+
   const [villainName, setVillainName] = useState('');
   const [selectedId, setSelectedId] = useState<string>(VILLAIN_OPTIONS[0].id);
   const [selectedWeaponId, setSelectedWeaponId] = useState<WeaponType>(WEAPON_OPTIONS[0].id);
-
 
   function handleVillainHitting() {
     const selectedVillain = VILLAIN_OPTIONS.find((villain) => villain.id === selectedId);
     const selectedWeapon = WEAPON_OPTIONS.find((weapon) => weapon.id === selectedWeaponId);
     const trimmedName = villainName.trim();
 
-    const payload = {
+    const payload: VillainHittingPayload = {
       villainType: selectedId,
       villainLabel: selectedVillain?.name ?? selectedId,
       villainName: trimmedName || '小人',
@@ -25,6 +27,8 @@ export default function App() {
     };
 
     console.log('开始打小人:', payload);
+    setHittingSession(payload);
+    setStep('hitting');
   };
 
   return (
@@ -42,7 +46,7 @@ export default function App() {
               揀個小人
             </label>
 
-            <span className="md:hidden text-xs font-medium text-slate-500">
+            <span className="md:hidden hint-label">
               左右滑动选择 →
             </span>
           </div>
@@ -93,7 +97,7 @@ export default function App() {
             )}
           </div>
 
-          <span className="text-xs text-slate-400 mt-1">
+          <span className="hint-label">
             只會顯示在這网页上, 一旦烧完就沒了, 且不會儲存
           </span>
         </div>
