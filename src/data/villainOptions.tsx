@@ -3,8 +3,8 @@ import type { VillainOption } from '../types';
 export const VILLAIN_OPTIONS: VillainOption[] = [
     {
         id: 'gossip',
-        name: '是非精',
-        role: '挑拨离间',
+        nameId: 'M00020',
+        roleId: 'M00021',
         renderPaperDoll: () => (
             <svg viewBox="0 0 64 80" className="w-12 h-14 overflow-visible">
                 <path
@@ -22,8 +22,8 @@ export const VILLAIN_OPTIONS: VillainOption[] = [
     },
     {
         id: 'bootlicker',
-        name: '擦鞋精',
-        role: '阿谀奉承',
+        nameId: 'M00022',
+        roleId: 'M00023',
         renderPaperDoll: () => (
             <svg viewBox="0 0 64 80" className="w-12 h-14 overflow-visible">
                 <path
@@ -41,8 +41,8 @@ export const VILLAIN_OPTIONS: VillainOption[] = [
     },
     {
         id: 'rumor',
-        name: '八卦精',
-        role: '搬弄是非',
+        nameId: 'M00024',
+        roleId: 'M00025',
         renderPaperDoll: () => (
             <svg viewBox="0 0 64 80" className="w-12 h-14 overflow-visible">
                 <path
@@ -60,8 +60,8 @@ export const VILLAIN_OPTIONS: VillainOption[] = [
     },
     {
         id: 'bad-boss',
-        name: '衰老板',
-        role: '压榨刻薄',
+        nameId: 'M00026',
+        roleId: 'M00027',
         renderPaperDoll: () => (
             <svg viewBox="0 0 64 80" className="w-12 h-14 overflow-visible">
                 <path
@@ -78,8 +78,8 @@ export const VILLAIN_OPTIONS: VillainOption[] = [
     },
     {
         id: 'ex',
-        name: '前度',
-        role: '纠缠不清',
+        nameId: 'M00028',
+        roleId: 'M00029',
         renderPaperDoll: () => (
             <svg viewBox="0 0 64 80" className="w-12 h-14 overflow-visible">
                 <path
@@ -100,8 +100,8 @@ export const VILLAIN_OPTIONS: VillainOption[] = [
     },
     {
         id: 'bad-luck',
-        name: '衰运',
-        role: '霉运退散',
+        nameId: 'M00030',
+        roleId: 'M00031',
         renderPaperDoll: () => (
             <svg viewBox="0 0 64 80" className="w-12 h-14 overflow-visible">
                 <path
