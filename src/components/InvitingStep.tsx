@@ -61,19 +61,19 @@ export function InvitingStep({ onComplete }: InvitingStepProps) {
     }
 
     return (
-        <div className="flex flex-col items-center gap-6 py-8">
+        <button
+            type="button"
+            onClick={handleAddIncense}
+            disabled={isInvitingDone}
+            className="fixed inset-0 z-10 flex flex-col items-center justify-center gap-6 bg-transparent px-4 py-8 cursor-pointer disabled:cursor-default select-none active:bg-amber-100/80 transition-colors"
+        >
             <p className="text-center font-bold text-lg">
                 {isInvitingDone
                     ? INVITE_TEXT
                     : `點擊上香，請神明降臨 (${incenseCount}/${MAX_STICKS})`}
             </p>
 
-            <button
-                type="button"
-                onClick={handleAddIncense}
-                disabled={isInvitingDone}
-                className="w-64 h-64 rounded-2xl border-4 border-slate-900 bg-amber-100 hover:bg-amber-200/70 active:scale-95 transition-transform flex flex-col items-center justify-end pb-6 cursor-pointer disabled:cursor-default shadow-[6px_6px_0px_0px_rgba(15,23,42,1)]"
-            >
+            <div className="w-64 h-64 rounded-2xl border-4 border-slate-900 bg-amber-100 flex flex-col items-center justify-end pb-6 shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] pointer-events-none">
                 <div className="flex items-end justify-center gap-5 h-32">
                     {Array.from({ length: incenseCount }).map((_, index) => (
                         <div key={index} className="flex flex-col items-center">
@@ -87,11 +87,11 @@ export function InvitingStep({ onComplete }: InvitingStepProps) {
                 <div className="w-36 h-14 rounded-b-3xl rounded-t-md border-4 border-slate-900 bg-amber-600 flex items-center justify-center">
                     <span className="text-amber-100 font-black tracking-widest">香爐</span>
                 </div>
-            </button>
+            </div>
 
             <span className="hint-label">
                 {isInvitingDone ? '正在恭請神明...' : `再點 ${MAX_STICKS - incenseCount} 次即可開始`}
             </span>
-        </div>
+        </button>
     );
 }
