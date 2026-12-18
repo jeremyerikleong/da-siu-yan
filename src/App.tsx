@@ -1,35 +1,20 @@
 import { useState } from 'react';
 
-import { VILLAIN_OPTIONS } from './data/villainOptions';
-import { WEAPON_OPTIONS } from './data/weaponOptions';
-import { SelectCardOption } from './components/SelectCardOption';
-import type { WeaponType, Step, VillainHittingPayload } from './types';
+import { InvitingStep } from './components/InvitingStep';
+import { SettingStep } from './components/SettingStep';
+import type { Step, VillainHittingPayload } from './types';
+import { STEP_DATA, TOTAL_STEPS } from './constants';
 
 export default function App() {
-  const [step, setStep] = useState<Step>('setting');
+  const [step, setStep] = useState<Step>('inviting');
   const [hittingSession, setHittingSession] = useState<VillainHittingPayload | null>(null);
 
-  const [villainName, setVillainName] = useState('');
-  const [selectedId, setSelectedId] = useState<string>(VILLAIN_OPTIONS[0].id);
-  const [selectedWeaponId, setSelectedWeaponId] = useState<WeaponType>(WEAPON_OPTIONS[0].id);
+  const currentStep = STEP_DATA[step];
 
-  function handleVillainHitting() {
-    const selectedVillain = VILLAIN_OPTIONS.find((villain) => villain.id === selectedId);
-    const selectedWeapon = WEAPON_OPTIONS.find((weapon) => weapon.id === selectedWeaponId);
-    const trimmedName = villainName.trim();
-
-    const payload: VillainHittingPayload = {
-      villainType: selectedId,
-      villainLabel: selectedVillain?.name ?? selectedId,
-      villainName: trimmedName || '小人',
-      weaponType: selectedWeaponId,
-      weaponLabel: selectedWeapon?.name ?? selectedWeaponId,
-    };
-
-    console.log('开始打小人:', payload);
+  function handleStartHitting(payload: VillainHittingPayload) {
     setHittingSession(payload);
     setStep('hitting');
-  };
+  }
 
   return (
     <div className="min-h-dvh bg-amber-50 text-slate-900 flex flex-col items-center px-4 py-4 select-none">
@@ -39,101 +24,23 @@ export default function App() {
         </h1>
       </header>
 
+      <div className="w-full max-w-md flex flex-col items-center justify-center gap-0.5 my-3 text-slate-700 relative z-20">
+        <span className="text-xs font-black">
+          第 {currentStep.number}/{TOTAL_STEPS} 步
+        </span>
+        <span className="text-4xl font-black tracking-wider text-slate-900">
+          {currentStep.label}
+        </span>
+      </div>
+
       <main className="w-full max-w-md flex flex-col my-6 gap-6">
-        <div>
-          <div className="flex items-center justify-between">
-            <label htmlFor="villain-type" className="input-label">
-              揀個小人
-            </label>
+        {step === 'inviting' && (
+          <InvitingStep onComplete={() => setStep('setting')} />
+        )}
 
-            <span className="md:hidden hint-label">
-              左右滑动选择 →
-            </span>
-          </div>
-
-          <div
-            id="villain-type"
-            role="radiogroup"
-            aria-label="选个小人"
-            className="flex gap-3 overflow-x-auto pb-3 pt-1 px-1 snap-x snap-mandatory sm:grid grid-cols-3 sm:overflow-visible sm:pb-0"
-          >
-            {VILLAIN_OPTIONS.map((villain) => (
-              <SelectCardOption
-                key={villain.id}
-                label={villain.name}
-                badge={villain.role}
-                selected={selectedId === villain.id}
-                onSelect={() => setSelectedId(villain.id)}
-                visual={villain.renderPaperDoll()}
-                size="villain"
-              />
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="villain-name" className="input-label">
-            小人名字 (可選)
-          </label>
-
-          <div className="flex items-center justify-between gap-2 px-3 py-2 bg-amber-100 rounded my-1">
-            <input
-              id="villain-name"
-              type="text"
-              value={villainName}
-              onChange={(evt) => setVillainName(evt.target.value)}
-              className="w-full bg-transparent placeholder:text-slate-500 focus:outline-none"
-              placeholder="輸入小人名字"
-            />
-            {villainName && (
-              <button
-                type="button"
-                onClick={() => setVillainName('')}
-                aria-label="清除輸入"
-                className="text-slate-500 hover:text-slate-700 focus:outline-none px-1 cursor-pointer"
-              >
-                ✕
-              </button>
-            )}
-          </div>
-
-          <span className="hint-label">
-            只會顯示在這网页上, 一旦烧完就沒了, 且不會儲存
-          </span>
-        </div>
-
-        <div>
-          <label htmlFor="weapon-type" className="input-label">
-            揀件架生
-          </label>
-
-          <div
-            id="weapon-type"
-            role="radiogroup"
-            aria-label="揀件架生"
-            className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1 px-1 pb-2"
-          >
-            {WEAPON_OPTIONS.map((weapon) => (
-              <SelectCardOption
-                key={weapon.id}
-                label={weapon.name}
-                badge={weapon.tag}
-                selected={selectedWeaponId === weapon.id}
-                onSelect={() => setSelectedWeaponId(weapon.id)}
-                visual={weapon.icon}
-                size="weapon"
-              />
-            ))}
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleVillainHitting}
-          className="mt-2 w-full py-3.5 px-4 rounded-xl border-2 border-slate-900 bg-red-500 hover:bg-red-600 active:translate-y-0.5 text-white font-black text-lg tracking-wider shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] transition-transform duration-100 cursor-pointer select-none"
-        >
-          开始打小人
-        </button>
+        {step === 'setting' && (
+          <SettingStep onSubmit={handleStartHitting} />
+        )}
       </main>
     </div>
   );

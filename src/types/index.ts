@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 export type WeaponType = 'slipper' | 'heel' | 'flip-flop' | 'shoe';
 
-export type Step = 'setting' | 'hitting';
+export type Step = 'inviting' | 'setting' | 'hitting';
 
 export interface WeaponOption {
     id: WeaponType;
@@ -33,4 +33,12 @@ export interface VillainHittingPayload {
     villainName: string;
     weaponType: WeaponType;
     weaponLabel: string;
+}
+
+export interface InvitingStepProps {
+    onComplete: () => void;
+}
+
+export interface SettingStepProps {
+    onSubmit: (payload: VillainHittingPayload) => void;
 }
