@@ -48,3 +48,8 @@ export interface SettingStepProps {
     t: TranslateFn;
     onSubmit: (payload: VillainHittingPayload) => void;
 }
+
+export interface LanguageDropdownProps {
+    lang: Language;
+    onChange: (lang: Language) => void;
+}
