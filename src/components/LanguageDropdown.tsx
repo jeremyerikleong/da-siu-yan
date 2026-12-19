@@ -52,33 +52,44 @@ export function LanguageDropdown({ lang, onChange }: LanguageDropdownProps) {
             </button>
 
             {open && (
-                <div
-                    role="listbox"
-                    aria-label="Select language"
-                    className="absolute right-0 mt-1.5 w-32 rounded-lg border-2 border-slate-900 bg-amber-50 p-1 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] z-50"
-                >
-                    {LANGUAGE_OPTIONS.map((option) => {
-                        const isSelected = option.code === lang;
-                        return (
-                            <button
-                                key={option.code}
-                                type="button"
-                                role="option"
-                                aria-selected={isSelected}
-                                onClick={() => {
-                                    onChange(option.code);
-                                    setOpen(false);
-                                }}
-                                className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs font-black transition-colors cursor-pointer ${isSelected
-                                    ? 'bg-slate-900 text-amber-50'
-                                    : 'text-slate-800 hover:bg-amber-200/80'
-                                    }`}
-                            >
-                                <span>{option.label}</span>
-                            </button>
-                        );
-                    })}
-                </div>
+                <>
+                    <div
+                        aria-hidden="true"
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            setOpen(false);
+                        }}
+                        className="fixed inset-0 z-40 bg-transparent cursor-default"
+                    />
+
+                    <div
+                        role="listbox"
+                        aria-label="Select language"
+                        className="absolute right-0 mt-1.5 w-32 rounded-lg border-2 border-slate-900 bg-amber-50 p-1 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] z-50"
+                    >
+                        {LANGUAGE_OPTIONS.map((option) => {
+                            const isSelected = option.code === lang;
+                            return (
+                                <button
+                                    key={option.code}
+                                    type="button"
+                                    role="option"
+                                    aria-selected={isSelected}
+                                    onClick={() => {
+                                        onChange(option.code);
+                                        setOpen(false);
+                                    }}
+                                    className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs font-black transition-colors cursor-pointer ${isSelected
+                                        ? 'bg-slate-900 text-amber-50'
+                                        : 'text-slate-800 hover:bg-amber-200/80'
+                                        }`}
+                                >
+                                    <span>{option.label}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </>
             )}
         </div>
     );
