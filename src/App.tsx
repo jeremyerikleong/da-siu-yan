@@ -1,19 +1,23 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import { InvitingStep } from './components/InvitingStep';
 import { SettingStep } from './components/SettingStep';
 import type { Step, Language, VillainHittingPayload } from './types';
 import { STEP_DATA, TOTAL_STEPS } from './constants';
-import { createTranslator } from './i18n/useTranslation';
+import { createTranslator, getInitialLanguage, saveLanguage } from './i18n/useTranslation';
 import { LanguageDropdown } from './components/LanguageDropdown';
 
 export default function App() {
   const [step, setStep] = useState<Step>('inviting');
-  const [lang, setLang] = useState<Language>('yue');
+  const [lang, setLang] = useState<Language>(getInitialLanguage);
   const [hittingSession, setHittingSession] = useState<VillainHittingPayload | null>(null);
 
   const currentStep = STEP_DATA[step];
   const t = createTranslator(lang);
+
+  useEffect(() => {
+    saveLanguage(lang);
+  }, [lang]);
 
   function handleStartHitting(payload: VillainHittingPayload) {
     setHittingSession(payload);
