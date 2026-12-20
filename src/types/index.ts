@@ -7,6 +7,8 @@ export type Step = 'inviting' | 'setting' | 'hitting';
 
 export type Language = 'yue' | 'zh' | 'en';
 
+export type Page = 'home' | 'guide' | 'app';
+
 export interface WeaponOption {
     id: WeaponType;
     nameId: TranslationId;
@@ -52,4 +54,16 @@ export interface SettingStepProps {
 export interface LanguageDropdownProps {
     lang: Language;
     onChange: (lang: Language) => void;
+}
+
+export interface HomePageProps {
+    t: TranslateFn;
+    onStart: () => void;
+    onGuide: () => void;
+}
+
+export interface GuidePageProps {
+    t: TranslateFn;
+    onBack: () => void;
+    onStart: () => void;
 }
