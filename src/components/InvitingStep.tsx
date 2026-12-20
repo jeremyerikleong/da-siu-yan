@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { INVITE_TEXT, MAX_STICKS } from '../constants';
+import { MAX_STICKS } from '../constants';
+import { LANGUAGE_OPTIONS } from '../i18n/translations';
 import type { InvitingStepProps } from '../types';
 
-export function InvitingStep({ onComplete }: InvitingStepProps) {
+export function InvitingStep({ lang, t, onComplete }: InvitingStepProps) {
     const [incenseCount, setIncenseCount] = useState(0);
     const [isInvitingDone, setIsInvitingDone] = useState(false);
     const timerRef = useRef<number | null>(null);
@@ -29,10 +30,14 @@ export function InvitingStep({ onComplete }: InvitingStepProps) {
     }
 
     function speakInviteAndProceed() {
+        const inviteText = t('M00006' /* 奉請天地神明，打走小人，迎來貴人！ */);
+        const speechLang =
+            LANGUAGE_OPTIONS.find((option) => option.code === lang)?.speechLang ?? 'zh-HK';
+
         if ('speechSynthesis' in window) {
             window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(INVITE_TEXT);
-            utterance.lang = 'zh-HK';
+            const utterance = new SpeechSynthesisUtterance(inviteText);
+            utterance.lang = speechLang;
             utterance.rate = 0.95;
 
             utterance.onend = () => {
@@ -69,8 +74,8 @@ export function InvitingStep({ onComplete }: InvitingStepProps) {
         >
             <p className="text-center font-bold text-lg">
                 {isInvitingDone
-                    ? INVITE_TEXT
-                    : `點擊上香，請神明降臨 (${incenseCount}/${MAX_STICKS})`}
+                    ? t('M00006' /* 弟子誠心誠意，請各位神明落嚟啦! */)
+                    : t('M00007' /* 點擊上香，請神明降臨 ({count}/{max}) */, { count: incenseCount, max: MAX_STICKS })}
             </p>
 
             <div className="w-64 h-64 rounded-2xl border-4 border-slate-900 bg-amber-100 flex flex-col items-center justify-end pb-6 shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] pointer-events-none">
@@ -85,12 +90,16 @@ export function InvitingStep({ onComplete }: InvitingStepProps) {
                 </div>
 
                 <div className="w-36 h-14 rounded-b-3xl rounded-t-md border-4 border-slate-900 bg-amber-600 flex items-center justify-center">
-                    <span className="text-amber-100 font-black tracking-widest">香爐</span>
+                    <span className="text-amber-100 font-black tracking-widest">
+                        {t('M00010') /* 香爐 */}
+                    </span>
                 </div>
             </div>
 
             <span className="hint-label">
-                {isInvitingDone ? '正在恭請神明...' : `再點 ${MAX_STICKS - incenseCount} 次即可開始`}
+                {isInvitingDone
+                    ? t('M00008' /* 正在恭請神明... */)
+                    : t('M00009' /* 再點 {remaining} 次即可開始 */, { remaining: MAX_STICKS - incenseCount })}
             </span>
         </button>
     );

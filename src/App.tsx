@@ -1,15 +1,23 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import { InvitingStep } from './components/InvitingStep';
 import { SettingStep } from './components/SettingStep';
-import type { Step, VillainHittingPayload } from './types';
+import type { Step, Language, VillainHittingPayload } from './types';
 import { STEP_DATA, TOTAL_STEPS } from './constants';
+import { createTranslator, getInitialLanguage, saveLanguage } from './i18n/useTranslation';
+import { LanguageDropdown } from './components/LanguageDropdown';
 
 export default function App() {
   const [step, setStep] = useState<Step>('inviting');
+  const [lang, setLang] = useState<Language>(getInitialLanguage);
   const [hittingSession, setHittingSession] = useState<VillainHittingPayload | null>(null);
 
   const currentStep = STEP_DATA[step];
+  const t = createTranslator(lang);
+
+  useEffect(() => {
+    saveLanguage(lang);
+  }, [lang]);
 
   function handleStartHitting(payload: VillainHittingPayload) {
     setHittingSession(payload);
@@ -18,28 +26,37 @@ export default function App() {
 
   return (
     <div className="min-h-dvh bg-amber-50 text-slate-900 flex flex-col items-center px-4 py-4 select-none">
-      <header className="w-full max-w-md flex items-center justify-between border-b-4 border-slate-900 pb-3">
-        <h1 className="text-2xl font-black tracking-wider flex items-center gap-2">
-          鵝頸橋線上打小人
+      <header className="w-full max-w-md flex items-center justify-between gap-2 border-b-4 border-slate-900 pb-3 relative z-30">
+        <h1 className="text-xl sm:text-2xl font-black tracking-wider flex items-center gap-2 truncate">
+          {t('M00001') /* 鵝頸橋線上打小人' */}
         </h1>
+
+        <LanguageDropdown lang={lang} onChange={setLang} />
       </header>
 
       <div className="w-full max-w-md flex flex-col items-center justify-center gap-0.5 my-3 text-slate-700 relative z-20">
         <span className="text-xs font-black">
-          第 {currentStep.number}/{TOTAL_STEPS} 步
+          {t('M00002' /* 第 {current}/{total} 步 */, { current: currentStep.number, total: TOTAL_STEPS })}
         </span>
         <span className="text-4xl font-black tracking-wider text-slate-900">
-          {currentStep.label}
+          {t(currentStep.labelId)}
         </span>
       </div>
 
       <main className="w-full max-w-md flex flex-col my-6 gap-6">
         {step === 'inviting' && (
-          <InvitingStep onComplete={() => setStep('setting')} />
+          <InvitingStep
+            lang={lang}
+            t={t}
+            onComplete={() => setStep('setting')}
+          />
         )}
 
         {step === 'setting' && (
-          <SettingStep onSubmit={handleStartHitting} />
+          <SettingStep
+            t={t}
+            onSubmit={handleStartHitting}
+          />
         )}
       </main>
     </div>

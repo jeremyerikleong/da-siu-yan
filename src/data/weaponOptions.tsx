@@ -3,26 +3,26 @@ import type { WeaponOption } from '../types';
 export const WEAPON_OPTIONS: WeaponOption[] = [
     {
         id: 'slipper',
-        name: '拖鞋',
-        tag: '經典必備',
-        icon: '🩴'
+        nameId: 'M00032',
+        tagId: 'M00033',
+        icon: '🩴',
     },
     {
         id: 'heel',
-        name: '高跟鞋',
-        tag: '暴擊傷害',
-        icon: '👠'
+        nameId: 'M00034',
+        tagId: 'M00035',
+        icon: '👠',
     },
     {
         id: 'flip-flop',
-        name: '人字拖',
-        tag: '清脆響亮',
-        icon: '🏖️'
+        nameId: 'M00036',
+        tagId: 'M00037',
+        icon: '🏖️',
     },
     {
         id: 'shoe',
-        name: '皮鞋',
-        tag: '沉重打擊',
-        icon: '👞'
+        nameId: 'M00038',
+        tagId: 'M00039',
+        icon: '👞',
     },
 ];

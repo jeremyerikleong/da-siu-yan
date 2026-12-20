@@ -1,20 +1,23 @@
 import type { ReactNode } from 'react';
+import type { TranslateFn, TranslationId } from '../i18n/translations';
 
 export type WeaponType = 'slipper' | 'heel' | 'flip-flop' | 'shoe';
 
 export type Step = 'inviting' | 'setting' | 'hitting';
 
+export type Language = 'yue' | 'zh' | 'en';
+
 export interface WeaponOption {
     id: WeaponType;
-    name: string;
-    tag: string;
+    nameId: TranslationId;
+    tagId: TranslationId;
     icon: string;
 }
 
 export interface VillainOption {
     id: string;
-    name: string;
-    role: string;
+    nameId: TranslationId;
+    roleId: TranslationId;
     renderPaperDoll: () => React.ReactNode;
 }
 
@@ -36,9 +39,17 @@ export interface VillainHittingPayload {
 }
 
 export interface InvitingStepProps {
+    lang: Language;
+    t: TranslateFn;
     onComplete: () => void;
 }
 
 export interface SettingStepProps {
+    t: TranslateFn;
     onSubmit: (payload: VillainHittingPayload) => void;
+}
+
+export interface LanguageDropdownProps {
+    lang: Language;
+    onChange: (lang: Language) => void;
 }
