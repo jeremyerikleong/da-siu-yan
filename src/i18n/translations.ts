@@ -319,6 +319,81 @@ export const TRANSLATIONS = {
         zh: '掷两块筊杯，一阴一阳（圣杯）代表仪式圆满；部分师傅称掷三次非圣杯需从头再打.',
         en: 'Cast the blocks; one flat and one curved face (shengbei) marks completion (some masters restart after three misses).',
     },
+    M00061: {
+        yue: '口诀全文',
+        zh: '口诀全文',
+        en: 'Full Chant',
+    },
+    M00062: {
+        yue: '打你個小人頭，打到你有氣冇埞唞',
+        zh: '打你个小人头，打到你有气没处喘',
+        en: 'Hit your villain head, till you can barely catch a breath',
+    },
+    M00063: {
+        yue: '打你個小人額，打到你一世冇發達',
+        zh: '打你个小人额，打到你一世没发达',
+        en: 'Hit your villain brow, till fortune never finds you',
+    },
+    M00064: {
+        yue: '打你隻小人眼，打到你成日都撞板',
+        zh: '打你只小人眼，打到你成日都撞板',
+        en: 'Hit your villain eyes, till you trip at every turn',
+    },
+    M00065: {
+        yue: '打你隻小人耳，打到你做人冇大志',
+        zh: '打你只小人耳，打到你做人没大志',
+        en: 'Hit your villain ears, till you lose all ambition',
+    },
+    M00066: {
+        yue: '打你個小人口，打到你成日係咁嘔',
+        zh: '打你个小人口，打到你成日一直呕',
+        en: 'Hit your villain mouth, till you cannot stop retching',
+    },
+    M00067: {
+        yue: '打你排小人牙，打到你有飯唔識扒',
+        zh: '打你排小人牙，打到你有饭不会扒',
+        en: 'Hit your villain teeth, till you cannot eat a meal',
+    },
+    M00068: {
+        yue: '打你條小人頸，打到你瞓到唔知醒',
+        zh: '打你条小人颈，打到你睡到不知醒',
+        en: 'Hit your villain neck, till you sleep past waking',
+    },
+    M00069: {
+        yue: '打你個小人肩，打到你跑馬係咁先',
+        zh: '打你个小人肩，打到你跑马先走一步',
+        en: 'Hit your villain shoulders, till you fall behind in the race',
+    },
+    M00070: {
+        yue: '打你個小人心，打到你去見葉利欽',
+        zh: '打你个小人心，打到你去见叶利钦',
+        en: 'Hit your villain heart, till you go meet Yeltsin',
+    },
+    M00071: {
+        yue: '打你個小人肚，打到你飲水嘔白泡',
+        zh: '打你个小人肚，打到你喝水吐白沫',
+        en: 'Hit your villain belly, till water makes you foam',
+    },
+    M00072: {
+        yue: '打你條小人腸，打到你放屁特別響',
+        zh: '打你条小人肠，打到你放屁特别响',
+        en: 'Hit your villain guts, till every fart rings loud',
+    },
+    M00073: {
+        yue: '打你條小人腰，打到你聽日發高燒',
+        zh: '打你条小人腰，打到你明天发高烧',
+        en: 'Hit your villain waist, till you catch a high fever tomorrow',
+    },
+    M00074: {
+        yue: '打你隻小人手，打到你有嘢唔識偷',
+        zh: '打你只小人手，打到你有东西不会偷',
+        en: 'Hit your villain hands, till you cannot steal a thing',
+    },
+    M00075: {
+        yue: '打你隻小人腳，打到你有鞋唔識著',
+        zh: '打你只小人脚，打到你有鞋不会穿',
+        en: 'Hit your villain feet, till you cannot put on your shoes',
+    },
 } as const;
 
 export type TranslationId = keyof typeof TRANSLATIONS;

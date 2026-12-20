@@ -1,7 +1,12 @@
+import { useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+
 import type { GuidePageProps } from '../types';
-import { GUIDE_STEPS } from '../constants';
+import { CHANT_KEYS, GUIDE_STEPS } from '../constants';
 
 export function GuidePage({ t, onBack, onStart }: GuidePageProps) {
+    const [showChant, setShowChant] = useState(false);
+
     return (
         <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-1">
@@ -32,6 +37,32 @@ export function GuidePage({ t, onBack, onStart }: GuidePageProps) {
                         </div>
                     </div>
                 ))}
+            </div>
+
+            <div className="bg-white border-4 border-slate-900 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
+                <button
+                    type="button"
+                    onClick={() => setShowChant((prev) => !prev)}
+                    aria-expanded={showChant}
+                    className="w-full flex items-center justify-between p-4 text-left font-black text-slate-900 cursor-pointer"
+                >
+                    <span className="text-base tracking-wider">
+                        {t('M00061') /* 口诀全文 */}
+                    </span>
+                    {showChant ? (
+                        <ChevronUp className="w-5 h-5 text-red-600 shrink-0" aria-hidden="true" />
+                    ) : (
+                        <ChevronDown className="w-5 h-5 text-red-600 shrink-0" aria-hidden="true" />
+                    )}
+                </button>
+
+                {showChant && (
+                    <ul className="flex flex-col gap-2 px-4 pb-4 pt-2 border-t-2 border-slate-200 text-sm font-medium text-slate-700 leading-relaxed">
+                        {CHANT_KEYS.map((key) => (
+                            <li key={key}>{t(key)}</li>
+                        ))}
+                    </ul>
+                )}
             </div>
 
             <div className="flex flex-col gap-3 mt-2">
