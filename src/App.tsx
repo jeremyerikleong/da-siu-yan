@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
 
 import { InvitingStep } from './components/InvitingStep';
 import { SettingStep } from './components/SettingStep';
@@ -8,6 +9,7 @@ import { createTranslator, getInitialLanguage, saveLanguage } from './i18n/useTr
 import { LanguageDropdown } from './components/LanguageDropdown';
 import { HomePage } from './pages/HomePage';
 import { GuidePage } from './pages/GuidePage';
+import { useSpeech } from './hooks/useSpeech';
 
 export default function App() {
   const [page, setPage] = useState<Page>('home');
@@ -17,6 +19,7 @@ export default function App() {
 
   const currentStep = STEP_DATA[step];
   const t = createTranslator(lang);
+  const { isMuted, toggleMute, isSupported } = useSpeech(lang);
 
   useEffect(() => {
     saveLanguage(lang);
@@ -43,7 +46,25 @@ export default function App() {
           {t('M00001') /* 鵝頸橋線上打小人 */}
         </button>
 
-        <LanguageDropdown lang={lang} onChange={setLang} />
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleMute}
+            disabled={!isSupported}
+            aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
+            aria-pressed={isMuted}
+            title={isMuted ? 'Unmute audio' : 'Mute audio'}
+            className="inline-flex items-center justify-center h-10 w-10  disabled:opacity-50 cursor-pointer"
+          >
+            {isMuted ? (
+              <VolumeX className="h-5 w-5" />
+            ) : (
+              <Volume2 className="h-5 w-5" />
+            )}
+          </button>
+
+          <LanguageDropdown lang={lang} onChange={setLang} />
+        </div>
       </header>
 
       {page === 'app' && (
