@@ -214,6 +214,186 @@ export const TRANSLATIONS = {
         zh: '沉重打击',
         en: 'Heavy Hit'
     },
+    M00040: {
+        yue: '誠心奉神，打走是非與小人，為自己招來貴人與好運.',
+        zh: '诚心奉神，打走是非与小人，为自己招来贵人与好运.',
+        en: 'Offer incense sincerely, sweep away gossip and bad vibes, and invite good fortune.',
+    },
+    M00041: {
+        yue: '使用指南',
+        zh: '使用指南',
+        en: 'Guide',
+    },
+    M00042: {
+        yue: '點解要打？',
+        zh: '怎么玩？',
+        en: 'How It Works',
+    },
+    M00043: {
+        yue: '幾個簡單步驟，喺線上完成趣味舒壓嘅打小人儀式.',
+        zh: '几个简单步骤，在线上完成趣味舒压的打小人仪式.',
+        en: 'Follow a few simple steps to complete a lighthearted stress-relief ritual online.',
+    },
+    M00044: {
+        yue: '返回首頁',
+        zh: '返回首页',
+        en: 'Back to Home',
+    },
+    M00045: {
+        yue: '請神',
+        zh: '请神',
+        en: 'Invite Deities',
+    },
+    M00046: {
+        yue: '點香燭，奉請眾神明.',
+        zh: '点香烛，奉请众神明。',
+        en: 'Light incense and candles to invite the deities.',
+    },
+    M00047: {
+        yue: '稟告',
+        zh: '禀告',
+        en: 'State Petition',
+    },
+    M00048: {
+        yue: '喺「百解靈符」寫低事主姓名、出生日期時辰；要針對某個小人，就寫低對方資料或者用「是非精」等統稱.',
+        zh: '在“百解灵符”写下事主姓名、出生日期时辰；要针对某个小人，就写下对方资料或用“是非精”等统称.',
+        en: 'Write your name and birth details on the talisman; add the target’s details or use terms like “Gossip” for general grievances.',
+    },
+    M00049: {
+        yue: '打小人',
+        zh: '打小人',
+        en: 'Hit the Villain',
+    },
+    M00050: {
+        yue: '將小人紙放喺磚頭上，用舊鞋一路打一路唸口訣，由頭打到落腳，打到紙爛為止.',
+        zh: '将小人纸放在砖头上，用旧鞋一路打一路念口诀，从头打到脚，打到纸烂为止.',
+        en: 'Place the paper effigy on a brick and strike it from head to toe with a shoe while chanting until torn.',
+    },
+    M00051: {
+        yue: '祭白虎',
+        zh: '祭白虎',
+        en: 'Appease White Tiger',
+    },
+    M00052: {
+        yue: '驚蟄必做。用肥豬肉（或沾豬血）塞入黃色紙老虎個口，餵飽白虎，等佢唔再傷人.',
+        zh: '惊蛰必做。用肥猪肉（或沾猪血）塞入黄色纸老虎口中，喂饱白虎，免其再伤人.',
+        en: 'Essential on Jingzhe: feed the paper White Tiger fatty pork (or pork blood) so it stops causing harm.',
+    },
+    M00053: {
+        yue: '化解',
+        zh: '化解',
+        en: 'Disperse Bad Luck',
+    },
+    M00054: {
+        yue: '撒芝麻、豆或米，將是非同霉運撒走.',
+        zh: '撒芝麻、豆或米，将是非与霉运撒走.',
+        en: 'Scatter sesame seeds, beans, or rice to sweep away disputes and bad luck.',
+    },
+    M00055: {
+        yue: '迎貴人',
+        zh: '迎贵人',
+        en: 'Welcome Benefactors',
+    },
+    M00056: {
+        yue: '用紅色「貴人紙」祈求貴人扶持.',
+        zh: '用红色“贵人纸”祈求贵人扶持.',
+        en: 'Use red benefactor paper to pray for helpful patrons and support.',
+    },
+    M00057: {
+        yue: '進寶',
+        zh: '进宝',
+        en: 'Burn Offerings',
+    },
+    M00058: {
+        yue: '將小人紙、紙老虎、貴人紙同金銀衣紙一齊化寶.',
+        zh: '将小人纸、纸老虎、贵人纸与金银衣纸一并化宝.',
+        en: 'Burn the villain paper, White Tiger, benefactor paper, and spirit money together.',
+    },
+    M00059: {
+        yue: '擲筊',
+        zh: '掷筊',
+        en: 'Cast Moon Blocks',
+    },
+    M00060: {
+        yue: '擲兩塊筊杯，一陰一陽（聖杯）就代表儀式圓滿；有啲師傅話擲三次都唔係聖杯要由頭再打.',
+        zh: '掷两块筊杯，一阴一阳（圣杯）代表仪式圆满；部分师傅称掷三次非圣杯需从头再打.',
+        en: 'Cast the blocks; one flat and one curved face (shengbei) marks completion (some masters restart after three misses).',
+    },
+    M00061: {
+        yue: '口诀全文',
+        zh: '口诀全文',
+        en: 'Full Chant',
+    },
+    M00062: {
+        yue: '打你個小人頭，打到你有氣冇埞唞',
+        zh: '打你个小人头，打到你有气没处喘',
+        en: 'Hit your villain head, till you can barely catch a breath',
+    },
+    M00063: {
+        yue: '打你個小人額，打到你一世冇發達',
+        zh: '打你个小人额，打到你一世没发达',
+        en: 'Hit your villain brow, till fortune never finds you',
+    },
+    M00064: {
+        yue: '打你隻小人眼，打到你成日都撞板',
+        zh: '打你只小人眼，打到你成日都撞板',
+        en: 'Hit your villain eyes, till you trip at every turn',
+    },
+    M00065: {
+        yue: '打你隻小人耳，打到你做人冇大志',
+        zh: '打你只小人耳，打到你做人没大志',
+        en: 'Hit your villain ears, till you lose all ambition',
+    },
+    M00066: {
+        yue: '打你個小人口，打到你成日係咁嘔',
+        zh: '打你个小人口，打到你成日一直呕',
+        en: 'Hit your villain mouth, till you cannot stop retching',
+    },
+    M00067: {
+        yue: '打你排小人牙，打到你有飯唔識扒',
+        zh: '打你排小人牙，打到你有饭不会扒',
+        en: 'Hit your villain teeth, till you cannot eat a meal',
+    },
+    M00068: {
+        yue: '打你條小人頸，打到你瞓到唔知醒',
+        zh: '打你条小人颈，打到你睡到不知醒',
+        en: 'Hit your villain neck, till you sleep past waking',
+    },
+    M00069: {
+        yue: '打你個小人肩，打到你跑馬係咁先',
+        zh: '打你个小人肩，打到你跑马先走一步',
+        en: 'Hit your villain shoulders, till you fall behind in the race',
+    },
+    M00070: {
+        yue: '打你個小人心，打到你去見葉利欽',
+        zh: '打你个小人心，打到你去见叶利钦',
+        en: 'Hit your villain heart, till you go meet Yeltsin',
+    },
+    M00071: {
+        yue: '打你個小人肚，打到你飲水嘔白泡',
+        zh: '打你个小人肚，打到你喝水吐白沫',
+        en: 'Hit your villain belly, till water makes you foam',
+    },
+    M00072: {
+        yue: '打你條小人腸，打到你放屁特別響',
+        zh: '打你条小人肠，打到你放屁特别响',
+        en: 'Hit your villain guts, till every fart rings loud',
+    },
+    M00073: {
+        yue: '打你條小人腰，打到你聽日發高燒',
+        zh: '打你条小人腰，打到你明天发高烧',
+        en: 'Hit your villain waist, till you catch a high fever tomorrow',
+    },
+    M00074: {
+        yue: '打你隻小人手，打到你有嘢唔識偷',
+        zh: '打你只小人手，打到你有东西不会偷',
+        en: 'Hit your villain hands, till you cannot steal a thing',
+    },
+    M00075: {
+        yue: '打你隻小人腳，打到你有鞋唔識著',
+        zh: '打你只小人脚，打到你有鞋不会穿',
+        en: 'Hit your villain feet, till you cannot put on your shoes',
+    },
 } as const;
 
 export type TranslationId = keyof typeof TRANSLATIONS;

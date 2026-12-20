@@ -2,12 +2,15 @@ import { useState, useEffect } from 'react';
 
 import { InvitingStep } from './components/InvitingStep';
 import { SettingStep } from './components/SettingStep';
-import type { Step, Language, VillainHittingPayload } from './types';
+import type { Step, Language, VillainHittingPayload, Page } from './types';
 import { STEP_DATA, TOTAL_STEPS } from './constants';
 import { createTranslator, getInitialLanguage, saveLanguage } from './i18n/useTranslation';
 import { LanguageDropdown } from './components/LanguageDropdown';
+import { HomePage } from './pages/HomePage';
+import { GuidePage } from './pages/GuidePage';
 
 export default function App() {
+  const [page, setPage] = useState<Page>('home');
   const [step, setStep] = useState<Step>('inviting');
   const [lang, setLang] = useState<Language>(getInitialLanguage);
   const [hittingSession, setHittingSession] = useState<VillainHittingPayload | null>(null);
@@ -19,6 +22,11 @@ export default function App() {
     saveLanguage(lang);
   }, [lang]);
 
+  function handleStartApp() {
+    setStep('inviting');
+    setPage('app');
+  }
+
   function handleStartHitting(payload: VillainHittingPayload) {
     setHittingSession(payload);
     setStep('hitting');
@@ -27,36 +35,62 @@ export default function App() {
   return (
     <div className="min-h-dvh bg-amber-50 text-slate-900 flex flex-col items-center px-4 py-4 select-none">
       <header className="w-full max-w-md flex items-center justify-between gap-2 border-b-4 border-slate-900 pb-3 relative z-30">
-        <h1 className="text-xl sm:text-2xl font-black tracking-wider flex items-center gap-2 truncate">
-          {t('M00001') /* 鵝頸橋線上打小人' */}
-        </h1>
+        <button
+          type="button"
+          onClick={() => setPage('home')}
+          className="text-xl sm:text-2xl font-black tracking-wider flex items-center gap-2 truncate cursor-pointer hover:opacity-80"
+        >
+          {t('M00001') /* 鵝頸橋線上打小人 */}
+        </button>
 
         <LanguageDropdown lang={lang} onChange={setLang} />
       </header>
 
-      <div className="w-full max-w-md flex flex-col items-center justify-center gap-0.5 my-3 text-slate-700 relative z-20">
-        <span className="text-xs font-black">
-          {t('M00002' /* 第 {current}/{total} 步 */, { current: currentStep.number, total: TOTAL_STEPS })}
-        </span>
-        <span className="text-4xl font-black tracking-wider text-slate-900">
-          {t(currentStep.labelId)}
-        </span>
-      </div>
+      {page === 'app' && (
+        <div className="w-full max-w-md flex flex-col items-center justify-center gap-0.5 my-3 text-slate-700 relative z-20">
+          <span className="text-xs font-black">
+            {t('M00002' /* 第 {current}/{total} 步 */, { current: currentStep.number, total: TOTAL_STEPS })}
+          </span>
+          <span className="text-4xl font-black tracking-wider text-slate-900">
+            {t(currentStep.labelId)}
+          </span>
+        </div>
+      )}
 
       <main className="w-full max-w-md flex flex-col my-6 gap-6">
-        {step === 'inviting' && (
-          <InvitingStep
-            lang={lang}
+        {page === 'home' && (
+          <HomePage
             t={t}
-            onComplete={() => setStep('setting')}
+            onStart={handleStartApp}
+            onGuide={() => setPage('guide')}
           />
         )}
 
-        {step === 'setting' && (
-          <SettingStep
+        {page === 'guide' && (
+          <GuidePage
             t={t}
-            onSubmit={handleStartHitting}
+            onBack={() => setPage('home')}
+            onStart={handleStartApp}
           />
+        )}
+
+        {page === 'app' && (
+          <>
+            {step === 'inviting' && (
+              <InvitingStep
+                lang={lang}
+                t={t}
+                onComplete={() => setStep('setting')}
+              />
+            )}
+
+            {step === 'setting' && (
+              <SettingStep
+                t={t}
+                onSubmit={handleStartHitting}
+              />
+            )}
+          </>
         )}
       </main>
     </div>
