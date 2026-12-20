@@ -1,21 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { MAX_STICKS } from '../constants';
-import { LANGUAGE_OPTIONS } from '../i18n/translations';
+import { useSpeech } from '../hooks/useSpeech';
 import type { InvitingStepProps } from '../types';
 
 export function InvitingStep({ lang, t, onComplete }: InvitingStepProps) {
     const [incenseCount, setIncenseCount] = useState(0);
     const [isInvitingDone, setIsInvitingDone] = useState(false);
     const timerRef = useRef<number | null>(null);
+    const { speak, isSupported } = useSpeech(lang);
 
     useEffect(() => {
         return () => {
             if (timerRef.current !== null) {
                 window.clearTimeout(timerRef.current);
-            }
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
             }
         };
     }, []);
@@ -30,27 +28,13 @@ export function InvitingStep({ lang, t, onComplete }: InvitingStepProps) {
     }
 
     function speakInviteAndProceed() {
-        const inviteText = t('M00006' /* 奉請天地神明，打走小人，迎來貴人！ */);
-        const speechLang =
-            LANGUAGE_OPTIONS.find((option) => option.code === lang)?.speechLang ?? 'zh-HK';
+        const inviteText = t('M00006' /* 弟子誠心誠意，請各位神明落嚟啦! */);
 
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(inviteText);
-            utterance.lang = speechLang;
-            utterance.rate = 0.95;
-
-            utterance.onend = () => {
-                scheduleNextStep(1000);
-            };
-            utterance.onerror = () => {
-                scheduleNextStep(1500);
-            };
-
-            window.speechSynthesis.speak(utterance);
-        } else {
-            scheduleNextStep(1200);
-        }
+        speak(inviteText, {
+            rate: 0.95,
+            onEnd: () => scheduleNextStep(1000),
+            onError: () => scheduleNextStep(isSupported ? 1500 : 1200),
+        });
     }
 
     function handleAddIncense() {

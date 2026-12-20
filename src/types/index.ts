@@ -67,3 +67,9 @@ export interface GuidePageProps {
     onBack: () => void;
     onStart: () => void;
 }
+
+export interface SpeakOptions {
+    rate?: number;
+    onEnd?: () => void;
+    onError?: () => void;
+}
