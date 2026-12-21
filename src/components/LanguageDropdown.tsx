@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Globe } from 'lucide-react';
 import { LANGUAGE_OPTIONS } from '../i18n/translations';
+import { usePreferencesStore } from '../stores/preferencesStore';
 import type { LanguageDropdownProps } from '../types';
 
 export function LanguageDropdown({ lang, onChange }: LanguageDropdownProps) {
+    const storeLang = usePreferencesStore((state) => state.lang);
+    const setStoreLang = usePreferencesStore((state) => state.setLang);
+    const activeLang = lang ?? storeLang;
+
     const [open, setOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
     const currentOption =
-        LANGUAGE_OPTIONS.find((option) => option.code === lang) ?? LANGUAGE_OPTIONS[0];
+        LANGUAGE_OPTIONS.find((option) => option.code === activeLang) ?? LANGUAGE_OPTIONS[0];
 
     useEffect(() => {
         if (!open) return;
@@ -68,7 +73,7 @@ export function LanguageDropdown({ lang, onChange }: LanguageDropdownProps) {
                         className="absolute right-0 mt-1.5 w-32 rounded-lg border-2 border-slate-900 bg-amber-50 p-1 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] z-50"
                     >
                         {LANGUAGE_OPTIONS.map((option) => {
-                            const isSelected = option.code === lang;
+                            const isSelected = option.code === activeLang;
                             return (
                                 <button
                                     key={option.code}
@@ -76,7 +81,8 @@ export function LanguageDropdown({ lang, onChange }: LanguageDropdownProps) {
                                     role="option"
                                     aria-selected={isSelected}
                                     onClick={() => {
-                                        onChange(option.code);
+                                        setStoreLang(option.code);
+                                        onChange?.(option.code);
                                         setOpen(false);
                                     }}
                                     className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs font-black transition-colors cursor-pointer ${isSelected

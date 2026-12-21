@@ -52,8 +52,8 @@ export interface SettingStepProps {
 }
 
 export interface LanguageDropdownProps {
-    lang: Language;
-    onChange: (lang: Language) => void;
+    lang?: Language;
+    onChange?: (lang: Language) => void;
 }
 
 export interface HomePageProps {
@@ -91,4 +91,12 @@ export interface ModalProps {
     closeOnEscape?: boolean;
     labelledBy?: string;
     children: ReactNode;
+}
+
+export interface PreferencesState {
+    lang: Language;
+    isMuted: boolean;
+    setLang: (lang: Language) => void;
+    setMuted: (muted: boolean) => void;
+    toggleMute: () => void;
 }

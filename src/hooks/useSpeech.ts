@@ -1,62 +1,44 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 
 import { LANGUAGE_OPTIONS } from '../i18n/translations';
+import { usePreferencesStore } from '../stores/preferencesStore';
 import type { Language, SpeakOptions } from '../types';
 
-const SPEECH_MUTED_STORAGE_KEY = 'da-siu-yan-speech-muted';
-
-function readMutedStorage(): boolean {
-    if (typeof window === 'undefined') return false;
-    try {
-        return window.localStorage.getItem(SPEECH_MUTED_STORAGE_KEY) === 'true';
-    } catch (err) {
-        console.warn('Failed to read speech mute state from localStorage:', err);
-        return false;
-    }
-}
-
-function writeMutedStorage(isMuted: boolean): void {
-    if (typeof window === 'undefined') return;
-    try {
-        window.localStorage.setItem(SPEECH_MUTED_STORAGE_KEY, String(isMuted));
-    } catch (err) {
-        console.warn('Failed to write speech mute state to localStorage:', err);
-    }
-}
-
-export function useSpeech(lang: Language) {
+export function useSpeech(langOverride?: Language) {
     const [isSpeaking, setIsSpeaking] = useState(false);
-    const [isMuted, setIsMuted] = useState<boolean>(readMutedStorage);
+    const storeLang = usePreferencesStore((state) => state.lang);
+    const isMuted = usePreferencesStore((state) => state.isMuted);
+    const toggleStoreMute = usePreferencesStore((state) => state.toggleMute);
 
+    const lang = langOverride ?? storeLang;
     const activeUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-    const isMutedRef = useRef<boolean>(isMuted);
-
-    useEffect(() => {
-        isMutedRef.current = isMuted;
-    }, [isMuted]);
+    const activeCallbacksRef = useRef<Pick<SpeakOptions, 'onEnd' | 'onError'> | null>(null);
 
     const isSupported =
         typeof window !== 'undefined' && 'speechSynthesis' in window;
 
     const cancel = useCallback(() => {
         if (!isSupported) return;
+        if (activeUtteranceRef.current) {
+            activeUtteranceRef.current.onstart = null;
+            activeUtteranceRef.current.onend = null;
+            activeUtteranceRef.current.onerror = null;
+            activeUtteranceRef.current = null;
+        }
+        activeCallbacksRef.current = null;
         window.speechSynthesis.cancel();
-        activeUtteranceRef.current = null;
         setIsSpeaking(false);
     }, [isSupported]);
 
-    const toggleMute = useCallback(() => {
-        const next = !isMutedRef.current;
-        isMutedRef.current = next;
-        setIsMuted(next);
-        writeMutedStorage(next);
-
-        if (next && isSupported) {
-            window.speechSynthesis.cancel();
-            activeUtteranceRef.current = null;
-            setIsSpeaking(false);
+    useEffect(() => {
+        if (isMuted && isSupported) {
+            cancel();
         }
-    }, [isSupported]);
+    }, [cancel, isMuted, isSupported]);
+
+    const toggleMute = useCallback(() => {
+        toggleStoreMute();
+    }, [toggleStoreMute]);
 
     const speak = useCallback(
         (text: string, options: SpeakOptions = {}) => {
@@ -71,7 +53,7 @@ export function useSpeech(lang: Language) {
                 return;
             }
 
-            if (isMutedRef.current) {
+            if (usePreferencesStore.getState().isMuted) {
                 cancel();
                 options.onEnd?.();
                 return;
@@ -86,16 +68,25 @@ export function useSpeech(lang: Language) {
             utterance.lang = speechLang;
             utterance.rate = options.rate ?? 0.95;
 
+            activeCallbacksRef.current = {
+                onEnd: options.onEnd,
+                onError: options.onError,
+            };
+
             utterance.onstart = () => setIsSpeaking(true);
             utterance.onend = () => {
+                const onEnd = activeCallbacksRef.current?.onEnd;
                 setIsSpeaking(false);
                 activeUtteranceRef.current = null;
-                options.onEnd?.();
+                activeCallbacksRef.current = null;
+                onEnd?.();
             };
             utterance.onerror = () => {
+                const onError = activeCallbacksRef.current?.onError;
                 setIsSpeaking(false);
                 activeUtteranceRef.current = null;
-                options.onError?.();
+                activeCallbacksRef.current = null;
+                onError?.();
             };
 
             activeUtteranceRef.current = utterance;

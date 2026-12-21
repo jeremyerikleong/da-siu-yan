@@ -1,44 +1,69 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 
 import { MAX_STICKS } from '../constants';
 import { useSpeech } from '../hooks/useSpeech';
+import { usePreferencesStore } from '../stores/preferencesStore';
 import type { InvitingStepProps } from '../types';
 
 export function InvitingStep({ lang, t, onComplete }: InvitingStepProps) {
+    const storeLang = usePreferencesStore((state) => state.lang);
+    const isMuted = usePreferencesStore((state) => state.isMuted);
+    const activeLang = lang ?? storeLang;
+
     const [incenseCount, setIncenseCount] = useState(0);
     const [isInvitingDone, setIsInvitingDone] = useState(false);
     const timerRef = useRef<number | null>(null);
-    const { speak, isSupported } = useSpeech(lang);
+    const hasScheduledRef = useRef(false);
+    const { speak, isSupported } = useSpeech(activeLang);
+
+    const scheduleNextStep = useCallback(
+        (delayMs: number) => {
+            if (hasScheduledRef.current) return;
+            hasScheduledRef.current = true;
+
+            if (timerRef.current !== null) {
+                window.clearTimeout(timerRef.current);
+            }
+            timerRef.current = window.setTimeout(() => {
+                timerRef.current = null;
+                onComplete();
+            }, delayMs);
+        },
+        [onComplete]
+    );
 
     useEffect(() => {
         return () => {
             if (timerRef.current !== null) {
                 window.clearTimeout(timerRef.current);
+                timerRef.current = null;
             }
         };
     }, []);
 
-    function scheduleNextStep(delayMs: number) {
-        if (timerRef.current !== null) {
-            window.clearTimeout(timerRef.current);
+    useEffect(() => {
+        if (isInvitingDone && isMuted && !hasScheduledRef.current) {
+            scheduleNextStep(1000);
         }
-        timerRef.current = window.setTimeout(() => {
-            onComplete();
-        }, delayMs);
-    }
+    }, [isInvitingDone, isMuted, scheduleNextStep]);
 
     function speakInviteAndProceed() {
         const inviteText = t('M00006' /* 弟子誠心誠意，請各位神明落嚟啦! */);
 
+        if (isMuted || !isSupported) {
+            scheduleNextStep(isSupported ? 1000 : 1200);
+            return;
+        }
+
         speak(inviteText, {
             rate: 0.95,
             onEnd: () => scheduleNextStep(1000),
-            onError: () => scheduleNextStep(isSupported ? 1500 : 1200),
+            onError: () => scheduleNextStep(1500),
         });
     }
 
     function handleAddIncense() {
-        if (incenseCount >= MAX_STICKS) return;
+        if (incenseCount >= MAX_STICKS || isInvitingDone) return;
 
         const nextCount = incenseCount + 1;
         setIncenseCount(nextCount);
