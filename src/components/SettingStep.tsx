@@ -23,7 +23,6 @@ export function SettingStep({ t, onSubmit }: SettingStepProps) {
             weaponLabel: selectedWeapon ? t(selectedWeapon.nameId) : selectedWeaponId,
         };
 
-        console.log('开始打小人:', payload);
         onSubmit(payload);
     }
 

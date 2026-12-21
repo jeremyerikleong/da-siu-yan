@@ -73,3 +73,22 @@ export interface SpeakOptions {
     onEnd?: () => void;
     onError?: () => void;
 }
+
+export interface HittingStepProps {
+    session: VillainHittingPayload;
+    onBack: () => void;
+}
+
+export type HittingStepExtendedProps = HittingStepProps & {
+    lang?: Language;
+    onNext?: () => void;
+};
+
+export interface ModalProps {
+    open: boolean;
+    onClose?: () => void;
+    closeOnBackdrop?: boolean;
+    closeOnEscape?: boolean;
+    labelledBy?: string;
+    children: ReactNode;
+}

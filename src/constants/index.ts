@@ -2,7 +2,6 @@ import type { Step } from '../types';
 import type { TranslationId } from '../i18n/translations';
 
 export const MAX_STICKS = 3;
-export const INVITE_TEXT = '弟子誠心誠意，請各位神明落嚟啦';
 
 export const TOTAL_STEPS = 8;
 export const STEP_DATA: Record<Step, { number: number; labelId: TranslationId }> = {
@@ -79,3 +78,22 @@ export const CHANT_KEYS: ReadonlyArray<TranslationId> = [
     'M00074' /* 打你隻小人手，打到你有嘢唔識偷 */,
     'M00075' /* 打你隻小人腳，打到你有鞋唔識著 */,
 ];
+
+export const HIT_QUOTE_KEYS = [
+    'M00062' /* 打你個小人頭，打到你有氣冇埞唞 */,
+    'M00063' /* 打你個小人額，打到你一世冇發達 */,
+    'M00064' /* 打你隻小人眼，打到你成日都撞板 */,
+    'M00065' /* 打你隻小人耳，打到你做人冇大志 */,
+    'M00066' /* 打你個小人口，打到你成日係咁嘔 */,
+    'M00067' /* 打你排小人牙，打到你有飯唔識扒 */,
+    'M00068' /* 打你條小人頸，打到你瞓到唔知醒 */,
+    'M00069' /* 打你個小人肩，打到你跑馬係咁先 */,
+    'M00070' /* 打你個小人心，打到你去見葉利欽 */,
+    'M00071' /* 打你個小人肚，打到你飲水嘔白泡 */,
+    'M00072' /* 打你條小人腸，打到你放屁特別響 */,
+    'M00073' /* 打你條小人腰，打到你聽日發高燒 */,
+    'M00074' /* 打你隻小人手，打到你有嘢唔識偷 */,
+    'M00075' /*打你隻小人腳，打到你有鞋唔識著 */,
+] as const;
+
+export const TAPS_PER_CHANT = 2;
