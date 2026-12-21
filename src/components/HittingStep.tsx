@@ -275,10 +275,6 @@ export function HittingStep({ session, onBack, onNext, lang = 'yue' }: HittingSt
     }
 
     function handleBackClick() {
-        if (hitCount === 0) {
-            performBack();
-            return;
-        }
         setShowBackConfirmModal(true);
     }
 
