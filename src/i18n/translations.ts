@@ -394,6 +394,86 @@ export const TRANSLATIONS = {
         zh: '打你只小人脚，打到你有鞋不会穿',
         en: 'Hit your villain feet, till you cannot put on your shoes',
     },
+    M000076: {
+        yue: '弟子稟告眾神明：小人 {villain} 個名已經寫低咗',
+        zh: '弟子禀告众神明：小人 {villain} 的名字已经写下',
+        en: 'I report to the deities: the villain {villain}\'s name has been written down',
+    },
+    M00077: {
+        yue: '正在用「{weapon}」打',
+        zh: '正在用“{weapon}”打',
+        en: 'Hitting with "{weapon}"',
+    },
+    M00078: {
+        yue: '稟告神明中...',
+        zh: '禀告神明中...',
+        en: 'Reporting to the deities...',
+    },
+    M00079: {
+        yue: '準備中...',
+        zh: '准备中...',
+        en: 'Preparing...',
+    },
+    M00080: {
+        yue: '點擊打擊（{step}/{totalSteps} · 總計 {totalHits} 下)',
+        zh: '点击打击（{step}/{totalSteps} ·  总计 {totalHits} 下)',
+        en: 'Tap to hit ({step}/{totalSteps} · {totalHits} total)',
+    },
+    M00081: {
+        yue: '返回重選',
+        zh: '返回重选',
+        en: 'Choose Again',
+    },
+    M00082: {
+        yue: '打小人完成!',
+        zh: '打小人完成!',
+        en: 'Ritual Complete!',
+    },
+    M00083: {
+        yue: '已完成 {totalSteps} 句口訣（共 {totalHits} 下），要再打一輪還是進入下一步？',
+        zh: '已完成 {totalSteps} 句口诀（共 {totalHits} 下），要再打一轮还是进入下一步？',
+        en: 'All {totalSteps} chants finished ({totalHits} hits total). Hit again or move to the next step?',
+    },
+    M00084: {
+        yue: '進入下一步',
+        zh: '进入下一步',
+        en: 'Next Step',
+    },
+    M00085: {
+        yue: '再打一次',
+        zh: '再打一次',
+        en: 'Hit Again',
+    },
+    M00086: {
+        yue: '打完',
+        zh: '打完',
+        en: 'Done hitting',
+    },
+    M00087: {
+        yue: '確定要返回重選嗎？',
+        zh: '确定要返回重选吗？',
+        en: 'Go back to selection?',
+    },
+    M00088: {
+        yue: '目前打擊進度將會重置，確定要返回上一頁嗎？',
+        zh: '当前打击进度将会重置，确定要返回上一页吗？',
+        en: 'Your current hitting progress will be reset. Return to the previous step?',
+    },
+    M00089: {
+        yue: '確定返回',
+        zh: '确定返回',
+        en: 'Yes, Go Back',
+    },
+    M00090: {
+        yue: '取消',
+        zh: '取消',
+        en: 'Cancel',
+    },
+    M00091: {
+        yue: '跟婆婆一起念口訣...',
+        zh: '跟婆婆一起念口诀...',
+        en: 'Chant along with Grandma...',
+    },
 } as const;
 
 export type TranslationId = keyof typeof TRANSLATIONS;

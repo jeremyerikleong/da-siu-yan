@@ -3,6 +3,7 @@ import { Volume2, VolumeX } from 'lucide-react';
 
 import { InvitingStep } from './components/InvitingStep';
 import { SettingStep } from './components/SettingStep';
+import { HittingStep } from './components/HittingStep';
 import type { Step, Language, VillainHittingPayload, Page } from './types';
 import { STEP_DATA, TOTAL_STEPS } from './constants';
 import { createTranslator, getInitialLanguage, saveLanguage } from './i18n/useTranslation';
@@ -109,6 +110,13 @@ export default function App() {
               <SettingStep
                 t={t}
                 onSubmit={handleStartHitting}
+              />
+            )}
+
+            {step === 'hitting' && hittingSession && (
+              <HittingStep
+                session={hittingSession}
+                onBack={() => setStep('setting')}
               />
             )}
           </>
