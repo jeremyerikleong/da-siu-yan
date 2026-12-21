@@ -430,9 +430,9 @@ export const TRANSLATIONS = {
         en: 'Ritual Complete!',
     },
     M00083: {
-        yue: '已完成 14 句口訣（共 {totalHits} 下），要再打一輪還是進入下一步?',
-        zh: '已完成 14 句口诀（共 {totalHits} 下），要再打一轮还是进入下一步?',
-        en: 'All 14 chants finished ({totalHits} hits total). Hit again or move to the next step?',
+        yue: '已完成 {totalSteps} 句口訣（共 {totalHits} 下），要再打一輪還是進入下一步？',
+        zh: '已完成 {totalSteps} 句口诀（共 {totalHits} 下），要再打一轮还是进入下一步？',
+        en: 'All {totalSteps} chants finished ({totalHits} hits total). Hit again or move to the next step?',
     },
     M00084: {
         yue: '進入下一步',
@@ -468,6 +468,11 @@ export const TRANSLATIONS = {
         yue: '取消',
         zh: '取消',
         en: 'Cancel',
+    },
+    M00091: {
+        yue: '跟婆婆一起念口訣...',
+        zh: '跟婆婆一起念口诀...',
+        en: 'Chant along with Grandma...',
     },
 } as const;
 
