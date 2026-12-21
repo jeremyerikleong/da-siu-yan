@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 
 import { InvitingStep } from './components/InvitingStep';
 import { SettingStep } from './components/SettingStep';
 import { HittingStep } from './components/HittingStep';
-import type { Step, Language, VillainHittingPayload, Page } from './types';
+import type { Step, VillainHittingPayload, Page } from './types';
 import { STEP_DATA, TOTAL_STEPS } from './constants';
-import { createTranslator, getInitialLanguage, saveLanguage } from './i18n/useTranslation';
+import { createTranslator } from './i18n/useTranslation';
+import { usePreferencesStore } from './stores/preferencesStore';
 import { LanguageDropdown } from './components/LanguageDropdown';
 import { HomePage } from './pages/HomePage';
 import { GuidePage } from './pages/GuidePage';
@@ -15,16 +16,14 @@ import { useSpeech } from './hooks/useSpeech';
 export default function App() {
   const [page, setPage] = useState<Page>('home');
   const [step, setStep] = useState<Step>('inviting');
-  const [lang, setLang] = useState<Language>(getInitialLanguage);
   const [hittingSession, setHittingSession] = useState<VillainHittingPayload | null>(null);
 
-  const currentStep = STEP_DATA[step];
-  const t = createTranslator(lang);
-  const { isMuted, toggleMute, isSupported } = useSpeech(lang);
+  const lang = usePreferencesStore((state) => state.lang);
+  const setLang = usePreferencesStore((state) => state.setLang);
 
-  useEffect(() => {
-    saveLanguage(lang);
-  }, [lang]);
+  const currentStep = STEP_DATA[step];
+  const t = useMemo(() => createTranslator(lang), [lang]);
+  const { isMuted, toggleMute, isSupported } = useSpeech(lang);
 
   function handleStartApp() {
     setStep('inviting');

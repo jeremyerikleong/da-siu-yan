@@ -2,13 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 
 import { MAX_STICKS } from '../constants';
 import { useSpeech } from '../hooks/useSpeech';
+import { usePreferencesStore } from '../stores/preferencesStore';
 import type { InvitingStepProps } from '../types';
 
 export function InvitingStep({ lang, t, onComplete }: InvitingStepProps) {
+    const storeLang = usePreferencesStore((state) => state.lang);
+    const activeLang = lang ?? storeLang;
+
     const [incenseCount, setIncenseCount] = useState(0);
     const [isInvitingDone, setIsInvitingDone] = useState(false);
     const timerRef = useRef<number | null>(null);
-    const { speak, isSupported } = useSpeech(lang);
+    const { speak, isSupported } = useSpeech(activeLang);
 
     useEffect(() => {
         return () => {

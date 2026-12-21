@@ -4,6 +4,7 @@ import { VILLAIN_OPTIONS } from '../data/villainOptions';
 import { WEAPON_OPTIONS } from '../data/weaponOptions';
 import { useSpeech } from '../hooks/useSpeech';
 import { createTranslator } from '../i18n/useTranslation';
+import { usePreferencesStore } from '../stores/preferencesStore';
 import type { HittingStepExtendedProps } from '../types';
 import { HIT_QUOTE_KEYS, TAPS_PER_CHANT } from '../constants';
 import { Modal } from './Modal';
@@ -15,7 +16,10 @@ const CHAINED_SPEECH_DELAY_MS = 80;
 const NEXT_CHANT_DELAY_MS = 500;
 const COMPLETION_SPEECH_DELAY_MS = 1000;
 
-export function HittingStep({ session, onBack, onNext, lang = 'yue' }: HittingStepExtendedProps) {
+export function HittingStep({ session, onBack, onNext, lang }: HittingStepExtendedProps) {
+    const storeLang = usePreferencesStore((state) => state.lang);
+    const activeLang = lang ?? storeLang;
+
     const [phase, setPhase] = useState<'announcing' | 'hitting' | 'completed'>('announcing');
     const [quoteIndex, setQuoteIndex] = useState(0);
     const [lineTapCount, setLineTapCount] = useState(0);
@@ -29,12 +33,12 @@ export function HittingStep({ session, onBack, onNext, lang = 'yue' }: HittingSt
     const modalTimeoutRef = useRef<number | null>(null);
     const chantLockTimeoutRef = useRef<number | null>(null);
     const chainSpeechTimeoutRef = useRef<number | null>(null);
+    const completionSpeechTimeoutRef = useRef<number | null>(null);
     const completionSequenceRef = useRef(0);
     const speechSequenceRef = useRef(0);
-    const completionSpeechTimeoutRef = useRef<number | null>(null);
 
-    const t = useMemo(() => createTranslator(lang), [lang]);
-    const { speak, cancel, isSpeaking } = useSpeech(lang);
+    const t = useMemo(() => createTranslator(activeLang), [activeLang]);
+    const { speak, cancel, isSpeaking } = useSpeech(activeLang);
 
     const selectedVillain = VILLAIN_OPTIONS.find((v) => v.id === session.villainType);
     const selectedWeapon = WEAPON_OPTIONS.find((w) => w.id === session.weaponType);
@@ -71,6 +75,27 @@ export function HittingStep({ session, onBack, onNext, lang = 'yue' }: HittingSt
         }
     }, []);
 
+    const clearCompletionSpeechTimeout = useCallback(() => {
+        if (completionSpeechTimeoutRef.current !== null) {
+            window.clearTimeout(completionSpeechTimeoutRef.current);
+            completionSpeechTimeoutRef.current = null;
+        }
+    }, []);
+
+    const clearAllTimers = useCallback(() => {
+        clearHitTimeout();
+        clearCompletionModalTimeout();
+        clearChantLockTimeout();
+        clearChainSpeechTimeout();
+        clearCompletionSpeechTimeout();
+    }, [
+        clearChainSpeechTimeout,
+        clearChantLockTimeout,
+        clearCompletionModalTimeout,
+        clearCompletionSpeechTimeout,
+        clearHitTimeout,
+    ]);
+
     const speakChantLine = useCallback(
         (index: number, speechToken: number) => {
             const lineText = t(HIT_QUOTE_KEYS[index]);
@@ -104,10 +129,7 @@ export function HittingStep({ session, onBack, onNext, lang = 'yue' }: HittingSt
             const speechToken = ++speechSequenceRef.current;
 
             cancel();
-            clearHitTimeout();
-            clearCompletionModalTimeout();
-            clearChantLockTimeout();
-            clearChainSpeechTimeout();
+            clearAllTimers();
             setIsHitting(false);
             setShowCompletionModal(false);
             setShowBackConfirmModal(false);
@@ -139,16 +161,7 @@ export function HittingStep({ session, onBack, onNext, lang = 'yue' }: HittingSt
                 onError: beginWithFirstChant,
             });
         },
-        [
-            cancel,
-            clearChainSpeechTimeout,
-            clearChantLockTimeout,
-            clearCompletionModalTimeout,
-            clearHitTimeout,
-            introText,
-            speak,
-            speakChantLine,
-        ]
+        [cancel, clearAllTimers, clearChainSpeechTimeout, introText, speak, speakChantLine]
     );
 
     useEffect(() => {
@@ -158,19 +171,9 @@ export function HittingStep({ session, onBack, onNext, lang = 'yue' }: HittingSt
             completionSequenceRef.current += 1;
             speechSequenceRef.current += 1;
             cancel();
-            clearHitTimeout();
-            clearCompletionModalTimeout();
-            clearChantLockTimeout();
-            clearChainSpeechTimeout();
+            clearAllTimers();
         };
-    }, [
-        cancel,
-        clearChainSpeechTimeout,
-        clearChantLockTimeout,
-        clearCompletionModalTimeout,
-        clearHitTimeout,
-        startRitualSequence,
-    ]);
+    }, [cancel, clearAllTimers, startRitualSequence]);
 
     function scheduleCompletionModal(token: number) {
         clearCompletionModalTimeout();
@@ -181,13 +184,6 @@ export function HittingStep({ session, onBack, onNext, lang = 'yue' }: HittingSt
             }
         }, COMPLETION_MODAL_DELAY_MS);
     }
-
-    const clearCompletionSpeechTimeout = useCallback(() => {
-        if (completionSpeechTimeoutRef.current !== null) {
-            window.clearTimeout(completionSpeechTimeoutRef.current);
-            completionSpeechTimeoutRef.current = null;
-        }
-    }, []);
 
     function handleHit() {
         if (phase !== 'hitting' || isChantLocked) return;
@@ -260,10 +256,7 @@ export function HittingStep({ session, onBack, onNext, lang = 'yue' }: HittingSt
         completionSequenceRef.current += 1;
         speechSequenceRef.current += 1;
         cancel();
-        clearHitTimeout();
-        clearCompletionModalTimeout();
-        clearChantLockTimeout();
-        clearChainSpeechTimeout();
+        clearAllTimers();
         setIsHitting(false);
         setShowCompletionModal(false);
         setShowBackConfirmModal(false);
@@ -282,10 +275,7 @@ export function HittingStep({ session, onBack, onNext, lang = 'yue' }: HittingSt
         completionSequenceRef.current += 1;
         speechSequenceRef.current += 1;
         cancel();
-        clearHitTimeout();
-        clearCompletionModalTimeout();
-        clearChantLockTimeout();
-        clearChainSpeechTimeout();
+        clearAllTimers();
         setIsHitting(false);
         setShowCompletionModal(false);
         setShowBackConfirmModal(false);

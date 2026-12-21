@@ -1,33 +1,16 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 
 import { LANGUAGE_OPTIONS } from '../i18n/translations';
+import { usePreferencesStore } from '../stores/preferencesStore';
 import type { Language, SpeakOptions } from '../types';
 
-const SPEECH_MUTED_STORAGE_KEY = 'da-siu-yan-speech-muted';
-
-function readMutedStorage(): boolean {
-    if (typeof window === 'undefined') return false;
-    try {
-        return window.localStorage.getItem(SPEECH_MUTED_STORAGE_KEY) === 'true';
-    } catch (err) {
-        console.warn('Failed to read speech mute state from localStorage:', err);
-        return false;
-    }
-}
-
-function writeMutedStorage(isMuted: boolean): void {
-    if (typeof window === 'undefined') return;
-    try {
-        window.localStorage.setItem(SPEECH_MUTED_STORAGE_KEY, String(isMuted));
-    } catch (err) {
-        console.warn('Failed to write speech mute state to localStorage:', err);
-    }
-}
-
-export function useSpeech(lang: Language) {
+export function useSpeech(langOverride?: Language) {
     const [isSpeaking, setIsSpeaking] = useState(false);
-    const [isMuted, setIsMuted] = useState<boolean>(readMutedStorage);
+    const storeLang = usePreferencesStore((state) => state.lang);
+    const isMuted = usePreferencesStore((state) => state.isMuted);
+    const toggleStoreMute = usePreferencesStore((state) => state.toggleMute);
 
+    const lang = langOverride ?? storeLang;
     const activeUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
     const isMutedRef = useRef<boolean>(isMuted);
 
@@ -40,23 +23,31 @@ export function useSpeech(lang: Language) {
 
     const cancel = useCallback(() => {
         if (!isSupported) return;
+        if (activeUtteranceRef.current) {
+            activeUtteranceRef.current.onstart = null;
+            activeUtteranceRef.current.onend = null;
+            activeUtteranceRef.current.onerror = null;
+            activeUtteranceRef.current = null;
+        }
         window.speechSynthesis.cancel();
-        activeUtteranceRef.current = null;
         setIsSpeaking(false);
     }, [isSupported]);
+
+    useEffect(() => {
+        if (isMuted && isSupported) {
+            cancel();
+        }
+    }, [cancel, isMuted, isSupported]);
 
     const toggleMute = useCallback(() => {
         const next = !isMutedRef.current;
         isMutedRef.current = next;
-        setIsMuted(next);
-        writeMutedStorage(next);
+        toggleStoreMute();
 
         if (next && isSupported) {
-            window.speechSynthesis.cancel();
-            activeUtteranceRef.current = null;
-            setIsSpeaking(false);
+            cancel();
         }
-    }, [isSupported]);
+    }, [cancel, isSupported, toggleStoreMute]);
 
     const speak = useCallback(
         (text: string, options: SpeakOptions = {}) => {
