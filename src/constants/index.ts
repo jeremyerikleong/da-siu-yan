@@ -17,6 +17,10 @@ export const STEP_DATA: Record<Step, { number: number; labelId: TranslationId }>
         number: 3,
         labelId: 'M00005' /* 打小人 */
     },
+    appeasing: {
+        number: 4,
+        labelId: 'M00095' /* 祭白虎 */
+    }
 };
 
 export const GUIDE_STEPS: ReadonlyArray<{ step: string; titleKey: TranslationId; descKey: TranslationId; }> = [
