@@ -17,22 +17,34 @@ export function useSpeech(langOverride?: Language) {
     const isSupported =
         typeof window !== 'undefined' && 'speechSynthesis' in window;
 
-    const cancel = useCallback(() => {
-        if (!isSupported) return;
-        if (activeUtteranceRef.current) {
-            activeUtteranceRef.current.onstart = null;
-            activeUtteranceRef.current.onend = null;
-            activeUtteranceRef.current.onerror = null;
+    const cancel = useCallback(
+        (notifyEnd = false) => {
+            if (!isSupported) return;
+            const prevUtterance = activeUtteranceRef.current;
+            const prevCallbacks = activeCallbacksRef.current;
+
             activeUtteranceRef.current = null;
-        }
-        activeCallbacksRef.current = null;
-        window.speechSynthesis.cancel();
-        setIsSpeaking(false);
-    }, [isSupported]);
+            activeCallbacksRef.current = null;
+
+            if (prevUtterance) {
+                prevUtterance.onstart = null;
+                prevUtterance.onend = null;
+                prevUtterance.onerror = null;
+            }
+
+            window.speechSynthesis.cancel();
+            setIsSpeaking(false);
+
+            if (notifyEnd) {
+                prevCallbacks?.onEnd?.();
+            }
+        },
+        [isSupported]
+    );
 
     useEffect(() => {
         if (isMuted && isSupported) {
-            cancel();
+            cancel(true);
         }
     }, [cancel, isMuted, isSupported]);
 
@@ -54,12 +66,12 @@ export function useSpeech(langOverride?: Language) {
             }
 
             if (usePreferencesStore.getState().isMuted) {
-                cancel();
+                cancel(false);
                 options.onEnd?.();
                 return;
             }
 
-            cancel();
+            cancel(false);
 
             const speechLang =
                 LANGUAGE_OPTIONS.find((option) => option.code === lang)?.speechLang ??
@@ -95,7 +107,7 @@ export function useSpeech(langOverride?: Language) {
         [cancel, isSupported, lang]
     );
 
-    useEffect(() => cancel, [cancel]);
+    useEffect(() => () => cancel(false), [cancel]);
 
     return { speak, cancel, isSpeaking, isMuted, toggleMute, isSupported };
 }
