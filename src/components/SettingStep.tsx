@@ -18,7 +18,7 @@ export function SettingStep({ t, onSubmit }: SettingStepProps) {
         const payload: VillainHittingPayload = {
             villainType: selectedId,
             villainLabel: selectedVillain ? t(selectedVillain.nameId) : selectedId,
-            villainName: trimmedName || t('M00019' /* 小人 */),
+            villainName: trimmedName,
             weaponType: selectedWeaponId,
             weaponLabel: selectedWeapon ? t(selectedWeapon.nameId) : selectedWeaponId,
         };

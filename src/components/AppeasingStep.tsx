@@ -184,7 +184,7 @@ export function AppeasingStep({ session, lang, onBack, onComplete }: AppeasingSt
         <div className="flex flex-col items-center gap-5 py-4">
             <div className="text-center">
                 <p className="text-sm font-bold text-slate-600">
-                    {session.villainName}（{session.villainLabel}）
+                    {session.villainName || t('M00019' /* 小人 */)}
                 </p>
                 <h2 className="text-2xl font-black mt-0.5">
                     {t('M00093' /* 白虎開口，要餵飽佢 */)}
