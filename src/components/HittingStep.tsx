@@ -48,6 +48,7 @@ export function HittingStep({ session, onBack, onNext, lang }: HittingStepExtend
 
     const currentKey = HIT_QUOTE_KEYS[quoteIndex];
     const currentQuote = t(currentKey);
+    const displayVillainName = session.villainName || t('M00019' /* 小人 */);
     const introText = t('M000076', { villain: session.villainName });
 
     const tRef = useRef(t);
@@ -346,7 +347,7 @@ export function HittingStep({ session, onBack, onNext, lang }: HittingStepExtend
                     {t('M00077' /* 正在用「{weapon}」打 */, { weapon: session.weaponLabel })}
                 </p>
                 <h2 className="text-2xl font-black mt-0.5">
-                    {session.villainName}（{session.villainLabel}）
+                    {displayVillainName}（{session.villainLabel}）
                 </h2>
                 <p className="text-sm font-bold text-slate-800 mt-2 min-h-10">
                     {phase === 'announcing' ? introText : currentQuote}
