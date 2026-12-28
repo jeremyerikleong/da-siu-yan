@@ -503,7 +503,22 @@ export const TRANSLATIONS = {
         yue: '婆婆念着口诀',
         zh: '婆婆念着口诀',
         en: 'The old lady is chanting the invocation',
-    }
+    },
+    M00098: {
+        yue: '撒豆驅邪',
+        zh: '撒豆驱邪',
+        en: 'Scatter Beans & Rice',
+    },
+    M00099: {
+        yue: '點擊撒豆或米，驅走霉運',
+        zh: '点击撒豆或米，驱走霉运',
+        en: 'Tap to scatter beans or rice to ward off bad luck',
+    },
+    M00100: {
+        yue: '撒走啲是非，趕走晒啲衰運先',
+        zh: '撒走这些是非，赶走所有衰运先',
+        en: 'Scatter away the gossip and drive out all the bad luck',
+    },
 } as const;
 
 export type TranslationId = keyof typeof TRANSLATIONS;
