@@ -3,7 +3,7 @@ import type { TranslateFn, TranslationId } from '../i18n/translations';
 
 export type WeaponType = 'slipper' | 'heel' | 'flip-flop' | 'shoe';
 
-export type Step = 'inviting' | 'setting' | 'hitting';
+export type Step = 'inviting' | 'setting' | 'hitting' | 'appeasing';
 
 export type Language = 'yue' | 'zh' | 'en';
 
@@ -99,4 +99,11 @@ export interface PreferencesState {
     setLang: (lang: Language) => void;
     setMuted: (muted: boolean) => void;
     toggleMute: () => void;
+}
+
+export interface AppeasingStepProps {
+    session: VillainHittingPayload;
+    lang?: Language;
+    onBack?: () => void;
+    onComplete: () => void;
 }

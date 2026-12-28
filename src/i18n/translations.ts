@@ -474,6 +474,36 @@ export const TRANSLATIONS = {
         zh: '跟婆婆一起念口诀...',
         en: 'Chant along with Grandma...',
     },
+    M00092: {
+        yue: '嗱，小人退散，貴人扶持',
+        zh: '呐，小人退散，贵人扶持',
+        en: 'Petty people be gone, benefactors come to me',
+    },
+    M00093: {
+        yue: '白虎開口，要餵飽佢',
+        zh: '白虎开口，要喂饱它',
+        en: 'The White Tiger opens its mouth—feed it well',
+    },
+    M00094: {
+        yue: '餵飽白虎，唔再傷人',
+        zh: '喂饱白虎，不再伤人',
+        en: 'Feed the White Tiger so it harms no more',
+    },
+    M00095: {
+        yue: '點擊餵白虎',
+        zh: '点击喂白虎',
+        en: 'Tap to feed the White Tiger',
+    },
+    M00096: {
+        yue: '祭白虎',
+        zh: '祭白虎',
+        en: 'Offering to the White Tiger'
+    },
+    M00097: {
+        yue: '婆婆念着口诀',
+        zh: '婆婆念着口诀',
+        en: 'The old lady is chanting the invocation',
+    }
 } as const;
 
 export type TranslationId = keyof typeof TRANSLATIONS;

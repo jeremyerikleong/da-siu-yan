@@ -4,6 +4,7 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { InvitingStep } from './components/InvitingStep';
 import { SettingStep } from './components/SettingStep';
 import { HittingStep } from './components/HittingStep';
+import { AppeasingStep } from './components/AppeasingStep';
 import type { Step, VillainHittingPayload, Page } from './types';
 import { STEP_DATA, TOTAL_STEPS } from './constants';
 import { createTranslator } from './i18n/useTranslation';
@@ -33,6 +34,12 @@ export default function App() {
   function handleStartHitting(payload: VillainHittingPayload) {
     setHittingSession(payload);
     setStep('hitting');
+  }
+
+  function handleAppeasingComplete() {
+    setHittingSession(null);
+    setStep('inviting');
+    setPage('home');
   }
 
   return (
@@ -114,8 +121,19 @@ export default function App() {
 
             {step === 'hitting' && hittingSession && (
               <HittingStep
+                lang={lang}
                 session={hittingSession}
                 onBack={() => setStep('setting')}
+                onNext={() => setStep('appeasing')}
+              />
+            )}
+
+            {step === 'appeasing' && hittingSession && (
+              <AppeasingStep
+                lang={lang}
+                session={hittingSession}
+                onBack={() => setStep('hitting')}
+                onComplete={handleAppeasingComplete}
               />
             )}
           </>

@@ -18,6 +18,7 @@ const COMPLETION_SPEECH_DELAY_MS = 1000;
 
 export function HittingStep({ session, onBack, onNext, lang }: HittingStepExtendedProps) {
     const storeLang = usePreferencesStore((state) => state.lang);
+    const isMuted = usePreferencesStore((state) => state.isMuted);
     const activeLang = lang ?? storeLang;
 
     const [phase, setPhase] = useState<'announcing' | 'hitting' | 'completed'>('announcing');
@@ -145,7 +146,7 @@ export function HittingStep({ session, onBack, onNext, lang }: HittingStepExtend
             completionSequenceRef.current += 1;
             const speechToken = ++speechSequenceRef.current;
 
-            cancelRef.current();
+            cancelRef.current(false);
             clearAllTimers();
             setIsHitting(false);
             setShowCompletionModal(false);
@@ -190,7 +191,7 @@ export function HittingStep({ session, onBack, onNext, lang }: HittingStepExtend
             hasInitializedRef.current = false;
             completionSequenceRef.current += 1;
             speechSequenceRef.current += 1;
-            cancelRef.current();
+            cancelRef.current(false);
             clearAllTimers();
         };
     }, [clearAllTimers, startRitualSequence]);
@@ -200,7 +201,7 @@ export function HittingStep({ session, onBack, onNext, lang }: HittingStepExtend
         prevLangRef.current = activeLang;
 
         speechSequenceRef.current += 1;
-        cancelRef.current();
+        cancelRef.current(false);
         clearChantLockTimeout();
         clearChainSpeechTimeout();
 
@@ -208,6 +209,27 @@ export function HittingStep({ session, onBack, onNext, lang }: HittingStepExtend
             setIsChantLocked(false);
         }
     }, [activeLang, clearChainSpeechTimeout, clearChantLockTimeout, phase]);
+
+    useEffect(() => {
+        if (!isMuted) return;
+
+        clearChantLockTimeout();
+
+        if (phase === 'hitting') {
+            setIsChantLocked(false);
+        }
+
+        if (phase === 'completed' && !showCompletionModal) {
+            clearCompletionModalTimeout();
+            setShowCompletionModal(true);
+        }
+    }, [
+        isMuted,
+        phase,
+        showCompletionModal,
+        clearChantLockTimeout,
+        clearCompletionModalTimeout,
+    ]);
 
     function scheduleCompletionModal(token: number) {
         clearCompletionModalTimeout();
@@ -280,7 +302,6 @@ export function HittingStep({ session, onBack, onNext, lang }: HittingStepExtend
         }
     }
 
-
     function handleHitAgain() {
         setHitCount(0);
         startRitualSequence(false);
@@ -289,7 +310,7 @@ export function HittingStep({ session, onBack, onNext, lang }: HittingStepExtend
     function handleProceedNext() {
         completionSequenceRef.current += 1;
         speechSequenceRef.current += 1;
-        cancelRef.current();
+        cancelRef.current(false);
         clearAllTimers();
         setIsHitting(false);
         setShowCompletionModal(false);
@@ -308,7 +329,7 @@ export function HittingStep({ session, onBack, onNext, lang }: HittingStepExtend
     function performBack() {
         completionSequenceRef.current += 1;
         speechSequenceRef.current += 1;
-        cancelRef.current();
+        cancelRef.current(false);
         clearAllTimers();
         setIsHitting(false);
         setShowCompletionModal(false);
