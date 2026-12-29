@@ -534,6 +534,26 @@ export const TRANSLATIONS = {
         zh: '贵人扶持，步步高升',
         en: 'May benefactors support you and may you rise higher step by step',
     },
+    M00104: {
+        yue: '化寶燒衣',
+        zh: '化宝烧衣',
+        en: 'Burn Paper Offerings',
+    },
+    M00105: {
+        yue: '點擊化寶，將小人紙化為灰燼',
+        zh: '点击化宝，将小人纸化为灰烬',
+        en: 'Tap to burn the villain paper into ashes',
+    },
+    M00106: {
+        yue: '功德無量',
+        zh: '功德无量',
+        en: 'Boundless Merit',
+    },
+    M00107: {
+        yue: '{villain} 已化為灰燼',
+        zh: '{villain} 已化为灰烬',
+        en: '{villain} has turned to ashes',
+    },
 } as const;
 
 export type TranslationId = keyof typeof TRANSLATIONS;

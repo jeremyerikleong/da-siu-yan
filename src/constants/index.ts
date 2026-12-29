@@ -26,8 +26,12 @@ export const STEP_DATA: Record<Step, { number: number; labelId: TranslationId }>
         labelId: 'M00098' /* 撒豆驅邪 */
     },
     praying: {
-        number: 5,
+        number: 6,
         labelId: 'M00101' /* 祈福求貴人 */
+    },
+    burning: {
+        number: 7,
+        labelId: 'M00104' /* 化寶燒衣 */
     },
 };
 
