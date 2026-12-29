@@ -6,6 +6,7 @@ import { SettingStep } from './components/SettingStep';
 import { HittingStep } from './components/HittingStep';
 import { AppeasingStep } from './components/AppeasingStep';
 import { ResolvingStep } from './components/ResolvingStep';
+import { PrayingStep } from './components/PrayingStep';
 import type { Step, VillainHittingPayload, Page } from './types';
 import { STEP_DATA, TOTAL_STEPS } from './constants';
 import { createTranslator } from './i18n/useTranslation';
@@ -143,6 +144,15 @@ export default function App() {
                 lang={lang}
                 session={hittingSession}
                 onBack={() => setStep('appeasing')}
+                onComplete={() => setStep('praying')}
+              />
+            )}
+
+            {step === 'praying' && hittingSession && (
+              <PrayingStep
+                lang={lang}
+                session={hittingSession}
+                onBack={() => setStep('resolving')}
                 onComplete={handleAppeasingComplete}
               />
             )}

@@ -25,6 +25,10 @@ export const STEP_DATA: Record<Step, { number: number; labelId: TranslationId }>
         number: 5,
         labelId: 'M00098' /* 撒豆驅邪 */
     },
+    praying: {
+        number: 5,
+        labelId: 'M00101' /* 祈福求貴人 */
+    },
 };
 
 export const GUIDE_STEPS: ReadonlyArray<{ step: string; titleKey: TranslationId; descKey: TranslationId; }> = [
@@ -90,5 +94,3 @@ export const CHANT_KEYS: ReadonlyArray<TranslationId> = [
 export const HIT_QUOTE_KEYS = CHANT_KEYS;
 
 export const TAPS_PER_CHANT = 2;
-
-export const TOTAL_SCATTER_STEPS = Object.keys(STEP_DATA).length;

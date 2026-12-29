@@ -519,6 +519,21 @@ export const TRANSLATIONS = {
         zh: '撒走这些是非，赶走所有衰运先',
         en: 'Scatter away the gossip and drive out all the bad luck',
     },
+    M00101: {
+        yue: '祈福求貴人',
+        zh: '祈福求贵人',
+        en: 'Pray for Benefactors',
+    },
+    M00102: {
+        yue: '點擊祈求貴人相助',
+        zh: '点击祈求贵人相助',
+        en: 'Tap to pray for benefactors',
+    },
+    M00103: {
+        yue: '貴人扶持，步步高升',
+        zh: '贵人扶持，步步高升',
+        en: 'May benefactors support you and may you rise higher step by step',
+    },
 } as const;
 
 export type TranslationId = keyof typeof TRANSLATIONS;
